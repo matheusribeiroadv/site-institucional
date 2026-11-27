@@ -277,6 +277,15 @@ Sem elas, a Brevo fica desligada e o cadastro funciona normalmente.
    (nova versão).
 7. Na primeira sincronização (menu da planilha), quem já tinha autorizado a newsletter é enviado à Brevo.
 
+Na Brevo, cada inscrito tem **NOME** (primeiro nome, usado na saudação "Olá, João!") e **SOBRENOME**. Se o formato
+dos dados enviados mudar, rode `atualizarInscritosNaBrevo` uma vez para atualizar quem já está lá.
+
+**Modelo da newsletter:** "Newsletter do blog (modelo)", modelo nº 1 na Brevo (editor visual). A cópia em HTML
+fica em `tools/email/newsletter-modelo.html`. Visual do site: cabeçalho bronze-escuro com o logo em cobre
+(`assets/img/marca/logo-mra.png`), títulos em Cormorant Garamond, botões cobre (#81532F). A cada edição:
+título, resumo, link do artigo e a capa **em JPG ou PNG** (WebP não funciona em e-mail) no lugar da fachada.
+O rodapé (OAB, endereço, motivo do recebimento, cancelamento) não muda.
+
 **Textos das caixas = prova do consentimento:** a página e o script (`TEXTOS.v1`) precisam ter o **mesmo** texto.
 Para mudar um texto:
 1. Crie `v2` em `TEXTOS` no script.

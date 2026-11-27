@@ -293,11 +293,12 @@ function linhasParaCancelar(valores, fora) {
 }
 
 // quem autorizou a newsletter e ainda não está na Brevo: { email: { nome, linhas: [índices] } }
-function pendentesNaBrevo(valores) {
+// (todos = true: todos os inscritos, inclusive os que já estão lá, para atualizar os dados)
+function pendentesNaBrevo(valores, todos) {
   const i = n => CAB.Downloads.indexOf(n);
   const out = {};
   valores.forEach((l, k) => {
-    if (l[i('newsletter')] !== 'Sim' || l[i('na_brevo')] === 'Sim') return;
+    if (l[i('newsletter')] !== 'Sim' || (l[i('na_brevo')] === 'Sim' && !todos)) return;
     const e = chaveEmail(l[i('email')]);
     if (!e) return;
     out[e] = out[e] || { nome: '', linhas: [] };
@@ -353,11 +354,17 @@ function erroBrevo(r) {
   return `ERRO ${r.codigo}${r.dados && r.dados.message ? ': ' + String(r.dados.message).slice(0, 150) : ''}`;
 }
 
+// "João da Silva" → { NOME: 'João', SOBRENOME: 'da Silva' } (a saudação da newsletter usa só o NOME)
+function nomeEmPartes(nome) {
+  const p = nomeTitulo(nome).split(' ').filter(Boolean);
+  return { NOME: p[0] || '', SOBRENOME: p.slice(1).join(' ') };
+}
+
 // põe (ou atualiza) a pessoa na lista da newsletter. Quem cancelou continua bloqueado: não reinscreve.
 function brevoInscrever(email, nome) {
   try {
     const r = brevo('post', '/contacts', {
-      email, attributes: { NOME: nome }, listIds: [brevoConfig().lista], updateEnabled: true,
+      email, attributes: nomeEmPartes(nome), listIds: [brevoConfig().lista], updateEnabled: true,
     });
     return r.codigo === 201 || r.codigo === 204 ? 'Sim' : erroBrevo(r);
   } catch (e) {
@@ -608,6 +615,22 @@ function conferirBrevo() {
   console.log(`Brevo: OK — conta "${conta.dados.companyName}", lista "${lista.dados.name}" (nº ${cfg.lista}).`);
   console.log(ok ? `Remetente ${CONFIG.REMETENTE.email}: ativo.`
     : `ATENÇÃO: o remetente ${CONFIG.REMETENTE.email} não está ativo na Brevo — o e-mail do guia vai falhar até cadastrá-lo.`);
+}
+
+/** Rode UMA vez pelo editor quando o formato dos dados enviados à Brevo mudar (por exemplo, nome e sobrenome
+ *  separados): reenvia todos os inscritos para atualizar os dados. Quem cancelou continua bloqueado. */
+function atualizarInscritosNaBrevo() {
+  if (!brevoConfig()) throw new Error('A Brevo não está configurada.');
+  const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('Downloads');
+  const valores = sh.getLastRow() < 2 ? [] : sh.getRange(2, 1, sh.getLastRow() - 1, CAB.Downloads.length).getValues();
+  const todos = pendentesNaBrevo(valores, true);
+  let ok = 0;
+  const erros = [];
+  Object.keys(todos).forEach(email => {
+    const s = brevoInscrever(email, todos[email].nome);
+    if (s === 'Sim') ok++; else erros.push(s);
+  });
+  console.log(`${ok} inscrito(s) atualizados na Brevo` + (erros.length ? `; ${erros.length} com erro: ${erros.join(' | ')}` : '.'));
 }
 
 /** Rode pelo editor para receber, no SEU e-mail (o da conta Google que executa), o e-mail do guia como o visitante recebe. */
