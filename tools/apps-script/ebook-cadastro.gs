@@ -10,10 +10,18 @@
  * Importação no LuviAdv: baixar cada uma em .xlsx, primeiro Contatos_Leads, depois CRM_Leads.
  * Nomes de pessoas: caixa alta, sem acento e sem caractere especial (padrão do escritório).
  *
+ * Brevo (e-mail), quando BREVO_API_KEY e BREVO_LISTA_ID estão configuradas:
+ *   - todo cadastro recebe por e-mail o link do guia (e-mail transacional);
+ *   - quem autorizou a newsletter entra na lista da Brevo na hora;
+ *   - todo dia (e pelo menu "MRA › Sincronizar newsletter com a Brevo agora") o script consulta a Brevo:
+ *     quem cancelou ou foi bloqueado lá passa a "Não" na coluna newsletter, e quem ficou pendente é reenviado.
+ *
  * Propriedades do script (Configurações do projeto › Propriedades do script) — NUNCA no código, o repositório é público:
  *   - TURNSTILE_SECRET: chave secreta do anti-robô (Cloudflare Turnstile);
- *   - CONTATOS_LEADS_ID e CRM_LEADS_ID: o código de cada planilha (o trecho do endereço entre /d/ e /edit).
- * Depois de configurar ou mudar essas planilhas, rode `conferirListas` no editor.
+ *   - CONTATOS_LEADS_ID e CRM_LEADS_ID: o código de cada planilha (o trecho do endereço entre /d/ e /edit);
+ *   - BREVO_API_KEY: chave da API da Brevo (NÃO é a chave do MCP);
+ *   - BREVO_LISTA_ID: o número da lista "Newsletter do blog" na Brevo.
+ * Depois de configurar ou mudar essas planilhas, rode `conferirListas` no editor; para a Brevo, `conferirBrevo`.
  *
  * Instalação e manutenção: README do site, seção "E-book e cadastro".
  * Se mudar o texto de uma caixa de consentimento no site, mude também em TEXTOS (e crie uma versão nova).
@@ -31,11 +39,16 @@ const CONFIG = {
   TAGS_CONTATO: 'ebook, site',
   TIPO_PESSOA: 'PF',
   // versão da Política de Privacidade em vigor (atualize quando a política mudar)
-  POLITICA: 'Política de Privacidade de 17/11/2026',
+  POLITICA: 'Política de Privacidade de 27/11/2026',
   MESES_GUARDA: 12,                     // quem só baixou é apagado depois disso (quem assinou a newsletter fica)
   FUSO: 'America/Sao_Paulo',
   // e-books aceitos: identificador enviado pelo site → nome que aparece na planilha e no LuviAdv
   EBOOKS: { 'renegociacao-dividas-rurais': 'Renegociação de Dívidas Rurais' },
+  // endereço do PDF de cada e-book (vai no e-mail do guia). Se o domínio do site mudar, mude aqui.
+  PDFS: { 'renegociacao-dividas-rurais': 'https://matheusribeiroadv.com.br/assets/docs/guia-renegociacao-dividas-rurais.pdf' },
+  SITE: 'https://matheusribeiroadv.com.br',
+  // remetente dos e-mails da Brevo: precisa estar cadastrado e ativo em Brevo › Remetentes
+  REMETENTE: { name: 'MRA Advogados & Associados', email: 'contato@matheusribeiroadv.com.br' },
 };
 
 // Textos EXATOS das caixas de consentimento, por versão (o site informa qual versão mostrou).
@@ -53,8 +66,9 @@ const TEXTOS = {
 const CONTROLE = ['_registrado_em', '_na_planilha_luviadv'];
 const LISTAS = { Contatos: 'CONTATOS_LEADS_ID', Oportunidades: 'CRM_LEADS_ID' };
 const CAB = {
+  // na_brevo: "Sim" quando a pessoa (newsletter) está na lista da Brevo; guia_por_email: "Enviado" ou o erro
   Downloads: ['data_hora', 'ebook', 'nome', 'email', 'newsletter', 'pediu_contato', 'whatsapp',
-    'consentimentos', 'politica', 'pagina'],
+    'consentimentos', 'politica', 'pagina', 'na_brevo', 'guia_por_email'],
   Contatos: ['empresa', 'nome', 'apelido', 'tipo_pessoa', 'é_lead', 'é_cliente', 'é_fornecedor', 'é_parceiro',
     'email', 'telefone', 'telefone_secundario', 'cargo', 'profissao', 'cpf', 'cnpj', 'identidade', 'razao_social',
     'nome_fantasia', 'estado_civil', 'sexo', 'nascimento', 'pais', 'estado', 'municipio', 'cep', 'endereco',
@@ -214,6 +228,85 @@ function linhasVencidas(aba, valores, agora, meses) {
   return out;
 }
 
+// "JOAO DA SILVA" / "joão da silva" → "Joao da Silva" / "João da Silva" (nome para os e-mails)
+function nomeTitulo(s) {
+  return String(s == null ? '' : s).replace(/[^A-Za-zÀ-ÖØ-öø-ÿ ]/g, ' ').toLowerCase().split(' ').filter(Boolean)
+    .map((p, i) => (i > 0 && /^(da|de|do|das|dos|e)$/.test(p) ? p : p.charAt(0).toUpperCase() + p.slice(1)))
+    .join(' ');
+}
+
+function escHtml(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+}
+
+// e-mail com o link do guia (informativo: sem oferta de serviço — Provimento 205 da OAB)
+function emailDoGuia(nomeDigitado, ebook, urlPdf) {
+  const primeiro = nomeTitulo(nomeDigitado).split(' ')[0] || '';
+  const ola = primeiro ? `Olá, ${escHtml(primeiro)}!` : 'Olá!';
+  const p = 'margin:0 0 16px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.6;color:#2b2620';
+  const miudo = 'margin:0 0 8px;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.5;color:#6b5d4f';
+  return {
+    subject: `Seu guia: ${ebook}`,
+    htmlContent:
+      '<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">' +
+      '<meta name="viewport" content="width=device-width,initial-scale=1"></head>' +
+      '<body style="margin:0;padding:0;background:#f3eee6">' +
+      '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f3eee6"><tr><td align="center" style="padding:24px 12px">' +
+      '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-radius:12px;overflow:hidden">' +
+      '<tr><td style="background:#211811;padding:22px 28px;font-family:Georgia,\'Times New Roman\',serif;font-size:20px;color:#dcc1a2;letter-spacing:.5px">' +
+      'MRA Advogados &amp; Associados</td></tr>' +
+      '<tr><td style="padding:28px">' +
+      `<p style="${p}">${ola}</p>` +
+      `<p style="${p}">Aqui está o guia que você pediu em nosso site: <strong>${escHtml(ebook)}</strong>.</p>` +
+      '<p style="margin:24px 0"><a href="' + escHtml(urlPdf) + '" style="display:inline-block;background:#b97c4e;color:#ffffff;' +
+      'font-family:Arial,Helvetica,sans-serif;font-size:16px;font-weight:bold;text-decoration:none;padding:14px 26px;border-radius:999px">' +
+      'Baixar o guia (PDF)</a></p>' +
+      `<p style="${p}">O modelo de requerimento pode ser preenchido no próprio arquivo. No celular, abra o PDF num leitor como o Adobe Acrobat Reader.</p>` +
+      `<p style="${p}">Este material tem caráter exclusivamente informativo e não substitui a análise individual do seu caso.</p>` +
+      '</td></tr>' +
+      '<tr><td style="padding:18px 28px;background:#f8f5f0;border-top:1px solid #eadfd2">' +
+      `<p style="${miudo}">Você recebeu este e-mail porque pediu o guia em nosso site. Se não foi você, basta ignorar esta mensagem.</p>` +
+      `<p style="${miudo}">MRA Advogados &amp; Associados · Matheus Ribeiro Sociedade Individual de Advocacia · OAB/GO nº 6.080<br>` +
+      'Alameda das Rosas, 1461, Setor Oeste, Goiânia-GO · ' +
+      `<a href="${CONFIG.SITE}/privacidade" style="color:#81532f">Política de Privacidade</a></p>` +
+      '</td></tr></table></td></tr></table></body></html>',
+  };
+}
+
+// e-mails que cancelaram ou foram bloqueados na Brevo (bloqueio geral ou saída da nossa lista)
+function canceladosNaBrevo(contatos, listaId) {
+  const fora = {};
+  (contatos || []).forEach(c => {
+    if (c.emailBlacklisted === true || (c.listUnsubscribed || []).map(Number).includes(Number(listaId))) {
+      fora[chaveEmail(c.email)] = true;
+    }
+  });
+  return fora;
+}
+
+// linhas da aba Downloads (índice 0 = 1ª linha de dados) que estão como newsletter "Sim" e cujo e-mail cancelou
+function linhasParaCancelar(valores, fora) {
+  const iN = CAB.Downloads.indexOf('newsletter'), iE = CAB.Downloads.indexOf('email');
+  const out = [];
+  valores.forEach((l, i) => { if (l[iN] === 'Sim' && fora[chaveEmail(l[iE])]) out.push(i); });
+  return out;
+}
+
+// quem autorizou a newsletter e ainda não está na Brevo: { email: { nome, linhas: [índices] } }
+function pendentesNaBrevo(valores) {
+  const i = n => CAB.Downloads.indexOf(n);
+  const out = {};
+  valores.forEach((l, k) => {
+    if (l[i('newsletter')] !== 'Sim' || l[i('na_brevo')] === 'Sim') return;
+    const e = chaveEmail(l[i('email')]);
+    if (!e) return;
+    out[e] = out[e] || { nome: '', linhas: [] };
+    out[e].nome = nomeTitulo(l[i('nome')]);
+    out[e].linhas.push(k);
+  });
+  return out;
+}
+
 /* =========================== Planilha (Apps Script) =========================== */
 
 // Confere o passe anti-robô na Cloudflare. Sem chave configurada, RECUSA (falha fechada).
@@ -231,11 +324,69 @@ function json(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
 }
 
+/* ------------------------------- Brevo (API v3) ------------------------------- */
+
+function brevoConfig() {
+  const p = PropertiesService.getScriptProperties();
+  const chave = (p.getProperty('BREVO_API_KEY') || '').trim();
+  const lista = Number((p.getProperty('BREVO_LISTA_ID') || '').trim());
+  return chave && lista ? { chave, lista } : null;   // sem as duas, a Brevo fica desligada (o resto funciona)
+}
+
+// chamada à API; devolve { codigo, dados }
+function brevo(metodo, caminho, corpo) {
+  const cfg = brevoConfig();
+  if (!cfg) throw new Error('Brevo não configurada');
+  const opc = {
+    method: metodo, muteHttpExceptions: true,
+    headers: { 'api-key': cfg.chave, accept: 'application/json' },
+  };
+  if (corpo) { opc.contentType = 'application/json'; opc.payload = JSON.stringify(corpo); }
+  const r = UrlFetchApp.fetch('https://api.brevo.com/v3' + caminho, opc);
+  const txt = r.getContentText();
+  let dados = null;
+  try { dados = txt ? JSON.parse(txt) : null; } catch (e) { dados = { message: txt.slice(0, 200) }; }
+  return { codigo: r.getResponseCode(), dados };
+}
+
+function erroBrevo(r) {
+  return `ERRO ${r.codigo}${r.dados && r.dados.message ? ': ' + String(r.dados.message).slice(0, 150) : ''}`;
+}
+
+// põe (ou atualiza) a pessoa na lista da newsletter. Quem cancelou continua bloqueado: não reinscreve.
+function brevoInscrever(email, nome) {
+  try {
+    const r = brevo('post', '/contacts', {
+      email, attributes: { NOME: nome }, listIds: [brevoConfig().lista], updateEnabled: true,
+    });
+    return r.codigo === 201 || r.codigo === 204 ? 'Sim' : erroBrevo(r);
+  } catch (e) {
+    console.error('brevoInscrever', e);
+    return 'ERRO: ' + e.message;
+  }
+}
+
+// e-mail com o link do guia (transacional: vai para todo cadastro, conta nos 300 envios por dia do plano grátis)
+function brevoEnviarGuia(email, nomeDigitado, ebookId, ebook) {
+  try {
+    const m = emailDoGuia(nomeDigitado, ebook, CONFIG.PDFS[ebookId]);
+    const r = brevo('post', '/smtp/email', {
+      sender: CONFIG.REMETENTE, replyTo: CONFIG.REMETENTE, to: [{ email }],
+      subject: m.subject, htmlContent: m.htmlContent, tags: ['guia', ebookId],
+    });
+    return r.codigo === 201 ? 'Enviado' : erroBrevo(r);
+  } catch (e) {
+    console.error('brevoEnviarGuia', e);
+    return 'ERRO: ' + e.message;
+  }
+}
+
 function doGet() {
   return json({ ok: true, servico: 'cadastro de e-books MRA' });
 }
 
 function doPost(e) {
+  let reservado = null;
   try {
     const d = JSON.parse((e && e.postData && e.postData.contents) || '{}');
     if (d.site) return json({ ok: true });                    // campo-armadilha preenchido: robô (finge sucesso)
@@ -252,9 +403,19 @@ function doPost(e) {
     const chave = Utilities.base64Encode(Utilities.computeDigest(Utilities.DigestAlgorithm.MD5,
       [v.email, v.ebookId, v.contato, v.newsletter].join('|')));
     if (cache.get(chave)) return json({ ok: true });         // clique duplo / reenvio: não duplica linhas
+    cache.put(chave, '1', 600);                               // marca já: as chamadas à Brevo levam alguns segundos
+    reservado = { cache, chave };
     const agora = new Date();
     const linhas = montarLinhas(v, agora, (dt, p) => Utilities.formatDate(dt, CONFIG.FUSO, p));
     const registrado = Utilities.formatDate(agora, CONFIG.FUSO, 'dd/MM/yyyy HH:mm:ss');
+    // Brevo (se configurada): newsletter na hora e o link do guia por e-mail. Falha não impede o cadastro.
+    let naBrevo = '', guia = '';
+    if (brevoConfig()) {
+      if (v.newsletter) naBrevo = brevoInscrever(v.email, nomeTitulo(v.nome));
+      guia = brevoEnviarGuia(v.email, v.nome, v.ebookId, v.ebook);
+    }
+    linhas.Downloads[CAB.Downloads.indexOf('na_brevo')] = naBrevo;
+    linhas.Downloads[CAB.Downloads.indexOf('guia_por_email')] = guia;
     const lock = LockService.getScriptLock();
     lock.waitLock(15000);
     try {
@@ -274,10 +435,10 @@ function doPost(e) {
     } finally {
       lock.releaseLock();
     }
-    cache.put(chave, '1', 600);
-    return json({ ok: true });
+    return json({ ok: true, guiaPorEmail: guia === 'Enviado' });
   } catch (err) {
     console.error(err);
+    if (reservado) reservado.cache.remove(reservado.chave);  // deu erro: deixa a pessoa tentar de novo
     return json({ ok: false, erro: 'interno' });
   }
 }
@@ -363,9 +524,103 @@ function conferirListas() {
   });
 }
 
-/** Roda todo dia (gatilho criado por configurar): aplica o prazo de guarda e apaga arquivos temporários
- *  que sobraram da exportação antiga (menu MRA, já removido). */
+function onOpen() {
+  SpreadsheetApp.getUi().createMenu('MRA')
+    .addItem('Sincronizar newsletter com a Brevo agora', 'sincronizarBrevoMenu')
+    .addToUi();
+}
+
+function sincronizarBrevoMenu() {
+  SpreadsheetApp.getUi().alert('Newsletter × Brevo', sincronizarBrevo(), SpreadsheetApp.getUi().ButtonSet.OK);
+}
+
+/**
+ * Newsletter × Brevo (roda todo dia, antes da limpeza, e pelo menu):
+ * 1) quem cancelou ou foi bloqueado na Brevo passa a "Não — cancelou na Brevo (data)" na coluna newsletter;
+ * 2) quem autorizou e ainda não está na lista da Brevo (pendente ou com erro) é enviado de novo.
+ */
+function sincronizarBrevo() {
+  const cfg = brevoConfig();
+  if (!cfg) return 'A Brevo não está configurada (faltam BREVO_API_KEY e BREVO_LISTA_ID).';
+  // 1) todos os contatos da conta (1.000 por página)
+  const contatos = [];
+  for (let offset = 0; ; offset += 1000) {
+    const r = brevo('get', `/contacts?limit=1000&offset=${offset}`);
+    if (r.codigo !== 200) throw new Error('Brevo: ' + erroBrevo(r));
+    const pagina = (r.dados && r.dados.contacts) || [];
+    contatos.push.apply(contatos, pagina);
+    if (pagina.length < 1000) break;
+  }
+  const fora = canceladosNaBrevo(contatos, cfg.lista);
+  const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('Downloads');
+  const n = CAB.Downloads.length;
+  const iN = CAB.Downloads.indexOf('newsletter') + 1, iB = CAB.Downloads.indexOf('na_brevo') + 1;
+  const hoje = Utilities.formatDate(new Date(), CONFIG.FUSO, 'dd/MM/yyyy');
+  // a planilha fica travada só enquanto lê e grava; as chamadas à Brevo acontecem fora da trava
+  // (os cadastros novos só acrescentam linhas no fim, então os números das linhas lidas não mudam)
+  const lock = LockService.getScriptLock();
+  let cancelados, pend;
+  lock.waitLock(30000);
+  try {
+    const valores = sh.getLastRow() < 2 ? [] : sh.getRange(2, 1, sh.getLastRow() - 1, n).getValues();
+    cancelados = linhasParaCancelar(valores, fora);
+    cancelados.forEach(i => {
+      sh.getRange(i + 2, iN).setValue(`Não — cancelou na Brevo (${hoje})`);
+      valores[i][iN - 1] = 'Não';
+    });
+    pend = pendentesNaBrevo(valores);   // depois de marcar os cancelamentos, para não reenviar quem saiu
+  } finally {
+    lock.releaseLock();
+  }
+  // 2) pendentes
+  let enviados = 0, erros = 0;
+  const situacao = {};
+  Object.keys(pend).forEach(email => {
+    situacao[email] = brevoInscrever(email, pend[email].nome);
+    if (situacao[email] === 'Sim') enviados++; else erros++;
+  });
+  if (Object.keys(pend).length) {
+    lock.waitLock(30000);
+    try {
+      Object.keys(pend).forEach(email => pend[email].linhas.forEach(i => sh.getRange(i + 2, iB).setValue(situacao[email])));
+    } finally {
+      lock.releaseLock();
+    }
+  }
+  const msg = `${cancelados.length} linha(s) marcadas como cancelamento; ${enviados} inscrito(s) enviados à Brevo` +
+    (erros ? `; ${erros} com erro (veja a coluna na_brevo)` : '') + '.';
+  console.log(msg);
+  return msg;
+}
+
+/** Rode pelo editor depois de configurar BREVO_API_KEY e BREVO_LISTA_ID: confere a chave, a lista e o remetente,
+ *  SEM enviar nada. O resultado aparece no Registro de execução. */
+function conferirBrevo() {
+  const cfg = brevoConfig();
+  if (!cfg) throw new Error('Faltam as propriedades BREVO_API_KEY e/ou BREVO_LISTA_ID.');
+  const conta = brevo('get', '/account');
+  if (conta.codigo !== 200) throw new Error('Chave da API recusada: ' + erroBrevo(conta));
+  const lista = brevo('get', `/contacts/lists/${cfg.lista}`);
+  if (lista.codigo !== 200) throw new Error(`Lista ${cfg.lista} não encontrada: ` + erroBrevo(lista));
+  const rem = brevo('get', '/senders');
+  const ok = ((rem.dados && rem.dados.senders) || [])
+    .some(s => chaveEmail(s.email) === chaveEmail(CONFIG.REMETENTE.email) && s.active);
+  console.log(`Brevo: OK — conta "${conta.dados.companyName}", lista "${lista.dados.name}" (nº ${cfg.lista}).`);
+  console.log(ok ? `Remetente ${CONFIG.REMETENTE.email}: ativo.`
+    : `ATENÇÃO: o remetente ${CONFIG.REMETENTE.email} não está ativo na Brevo — o e-mail do guia vai falhar até cadastrá-lo.`);
+}
+
+/** Rode pelo editor para receber, no SEU e-mail (o da conta Google que executa), o e-mail do guia como o visitante recebe. */
+function enviarTesteDoGuia() {
+  const para = Session.getActiveUser().getEmail();
+  const id = Object.keys(CONFIG.EBOOKS)[0];
+  console.log(`Teste para ${para}: ` + brevoEnviarGuia(para, 'Teste', id, CONFIG.EBOOKS[id]));
+}
+
+/** Roda todo dia (gatilho criado por configurar): sincroniza a newsletter com a Brevo, aplica o prazo de
+ *  guarda e apaga arquivos temporários antigos. */
 function limpar() {
+  try { sincronizarBrevo(); } catch (e) { console.error('sincronizarBrevo', e); }   // falha na Brevo não impede a limpeza
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   const agora = new Date();
   Object.keys(CAB).forEach(aba => {

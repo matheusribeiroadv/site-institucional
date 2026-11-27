@@ -234,6 +234,8 @@
         });
         pronto.hidden = false;
         pronto.querySelector('.guia-pronto-contato').hidden = !dados.contato;
+        var avisoEmail = pronto.querySelector('.guia-pronto-email');   // a planilha avisa se o e-mail com o link saiu
+        if (avisoEmail) avisoEmail.hidden = r.guiaPorEmail !== true;
         pronto.querySelector('h3').focus();
         prepararCelular();
         if (window.umami && window.umami.track) {

@@ -241,7 +241,41 @@ Se mudar o cabeçalho ou trocar uma dessas planilhas, atualize a propriedade e r
 - Todo dia, de madrugada, a planilha apaga quem **só baixou** há mais de 12 meses. Quem assinou a newsletter
   fica até cancelar.
 - Pedido de cancelamento ou exclusão (pelo e-mail do escritório): apague as linhas da pessoa nas três abas, em
-  Contatos_Leads e CRM_Leads e, se for o caso, no LuviAdv.
+  Contatos_Leads e CRM_Leads e, se for o caso, no LuviAdv e na Brevo. Se a pessoa só quer sair da newsletter,
+  basta cancelar na Brevo: a planilha se atualiza sozinha na sincronização do dia seguinte.
+
+**E-mails pela Brevo (plano grátis: 300 e-mails por dia, somando guias e newsletter):**
+O script fala com a Brevo pela API quando as propriedades `BREVO_API_KEY` e `BREVO_LISTA_ID` estão preenchidas.
+Sem elas, a Brevo fica desligada e o cadastro funciona normalmente.
+- **Guia por e-mail:** todo cadastro recebe um e-mail com o link do PDF (o texto está em `emailDoGuia`, no script;
+  só informativo, sem oferta de serviço). A coluna `guia_por_email` mostra "Enviado" ou o erro, e a página avisa
+  a pessoa quando o e-mail saiu.
+- **Newsletter:** só entra na lista quem tem `newsletter = Sim`. Quem só baixou o guia **nunca** entra (OAB). A
+  pessoa vai para a lista da Brevo na hora do cadastro; a coluna `na_brevo` mostra "Sim" ou o erro.
+- **Cancelamentos:** todo dia, de madrugada (e pelo menu **MRA › Sincronizar newsletter com a Brevo agora**), o
+  script consulta a Brevo. Quem cancelou ou foi bloqueado lá passa a "Não — cancelou na Brevo (data)" na coluna
+  newsletter e entra no prazo de guarda de 12 meses. Quem ficou pendente ou com erro é reenviado.
+- **Conteúdo da newsletter:** só artigos informativos, sem oferta de serviço nem "consulta grátis" (Provimento 205).
+  Rodapé com o nome do escritório, OAB/GO nº 6.080, endereço e o link de cancelamento, que a Brevo coloca sozinha.
+
+**Ligar a Brevo** (uma vez):
+1. Na Brevo, autentique o domínio `matheusribeiroadv.com.br` (**Remetentes, domínios e IPs › Domínios**). Os
+   registros (código da Brevo, DKIM e DMARC) vão no DNS do Registro.br, **sem mexer** no MX, no SPF
+   (`v=spf1 include:spf.protection.outlook.com -all`), no `MS=` e no autodiscover do Microsoft 365.
+2. Cadastre o remetente `contato@matheusribeiroadv.com.br` (é o `REMETENTE` do script) e confirme pelo e-mail.
+3. Crie a lista **Newsletter do blog** e anote o número dela (aparece no endereço da lista).
+4. Gere uma chave em **Configurações › SMTP & API › Chaves de API**. É uma chave comum, **não** a do MCP.
+   Acesso **Restrito**, com: **E-mails transacionais: Todos** (para enviar o guia), **contato: Todos** (incluir na
+   lista e ler cancelamentos), **Conta: Lidas** (conferência) e **Nenhum** em todo o resto.
+   A chave atual (`blog_mra`) **vence em 27/11/2027**: antes disso, gere outra igual e troque a `BREVO_API_KEY`.
+   Sem a chave válida, o cadastro continua funcionando, mas o guia por e-mail e a newsletter param (a planilha
+   mostra "ERRO 401"). Não ligue o bloqueio de IPs desconhecidos (**Segurança › IPs autorizados**): o Google usa
+   IPs que mudam e as chamadas da planilha seriam recusadas.
+5. No Apps Script, em **Propriedades do script**: `BREVO_API_KEY` (a chave) e `BREVO_LISTA_ID` (o número da lista).
+6. Execute `configurar` (cria as colunas novas), depois `conferirBrevo` (confere a chave, a lista e o remetente,
+   sem enviar nada) e `enviarTesteDoGuia` (manda o e-mail do guia para a sua conta Google). Reimplante o script
+   (nova versão).
+7. Na primeira sincronização (menu da planilha), quem já tinha autorizado a newsletter é enviado à Brevo.
 
 **Textos das caixas = prova do consentimento:** a página e o script (`TEXTOS.v1`) precisam ter o **mesmo** texto.
 Para mudar um texto:
