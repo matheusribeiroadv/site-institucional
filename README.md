@@ -312,7 +312,7 @@ Quando a Política de Privacidade mudar, atualize também `POLITICA` no script.
 ### Onde ficam os dados que mudam
 | O quê | Onde |
 |---|---|
-| WhatsApp / telefone ((62) 98225-4519) | links `wa.me/556282254519` (sem o 9, como o WhatsApp registrou o número) em `public/index.html`, `public/blog/index.html`, em cada artigo e página de área, no rodapé e no menu do celular de todas as páginas; escrito **com o 9** no rodapé ("WhatsApp (62) 98225-4519") e no JSON-LD do `index.html`, igual ao Perfil da Empresa no Google |
+| WhatsApp / telefone ((62) 99464-5739) | links `wa.me/556294645739` (sem o 9, como o WhatsApp registrou o número) em `public/index.html`, `public/blog/index.html`, em cada artigo e página de área, no rodapé e no menu do celular de todas as páginas; escrito **com o 9** no rodapé ("WhatsApp (62) 99464-5739") e no JSON-LD do `index.html`, igual ao Perfil da Empresa no Google |
 | Horário de atendimento (seg. a sex., 08:00 às 18:00) | rodapé (coluna "Contato") e menu do celular (`.nav-contato`) de cada página, e JSON-LD (`openingHoursSpecification`) do `index.html`. Ao mudar, atualize também o Perfil da Empresa no Google |
 | Link de avaliação do Google | `public/_redirects` (linha `/avaliar`) |
 | Chave do formulário (Web3Forms) | `public/assets/js/main.js` (`apiKey`, em base64) |

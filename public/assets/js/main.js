@@ -374,7 +374,7 @@ window.matchMedia('(max-width: 1100px)').addEventListener('change', e => { if (!
         if (el) { el.removeAttribute('aria-invalid'); el.removeAttribute('aria-describedby'); }
       });
     } catch (err) {
-      status.textContent = 'Não foi possível enviar agora. Tente novamente ou fale pelo WhatsApp (62) 98225-4519.';
+      status.textContent = 'Não foi possível enviar agora. Tente novamente ou fale pelo WhatsApp (62) 99464-5739.';
       status.className = 'lead-status error';
     } finally {
       if (btn) { btn.disabled = false; btn.classList.remove('is-loading'); btn.textContent = btnLabel; }

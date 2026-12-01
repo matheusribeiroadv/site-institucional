@@ -132,11 +132,11 @@
     status.textContent = msg;
     status.className = 'lead-status' + (tipo ? ' ' + tipo : '');
   };
-  var ERRO = 'Não foi possível liberar o guia agora. Tente de novo em instantes ou fale conosco pelo WhatsApp (62) 98225-4519.';
+  var ERRO = 'Não foi possível liberar o guia agora. Tente de novo em instantes ou fale conosco pelo WhatsApp (62) 99464-5739.';
   var MSG = {
     nome: 'Confira o nome informado.', email: 'Confira o e-mail informado.', whatsapp: 'Confira o WhatsApp informado.',
     aceite: 'Marque a caixa de concordância para liberar o guia.', limite: ERRO, interno: ERRO,
-    captcha: 'Não foi possível confirmar a verificação de segurança. Tente de novo; se continuar, fale conosco pelo WhatsApp (62) 98225-4519.'
+    captcha: 'Não foi possível confirmar a verificação de segurança. Tente de novo; se continuar, fale conosco pelo WhatsApp (62) 99464-5739.'
   };
 
   // ---------- celular: botão "Abrir com…" (Adobe Acrobat ou outro leitor de PDF) ----------
