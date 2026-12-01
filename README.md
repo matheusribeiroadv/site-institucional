@@ -156,9 +156,11 @@ Sobre a logo:
 
 ### Equipe
 - Fotos em `public/assets/img/equipe/<nome>.webp`, com cartões em `public/index.html` (seção "Quem Somos").
-- **Ocultar alguém temporariamente:** envolva o `<li>` da pessoa em um comentário HTML, com
-  linhas de início e fim bem visíveis (veja o exemplo "CARD OCULTO TEMPORARIAMENTE" no
-  `index.html`). Não use `hidden`: o carrossel continuaria passando pelo card escondido.
+- **Ocultar alguém temporariamente:** envolva o `<li>` da pessoa em um comentário HTML
+  (`<!-- ===== CARD OCULTO: Nome =====` antes e `===== FIM DO CARD OCULTO ===== -->` depois). Não use
+  `hidden`: o carrossel continuaria passando pelo card escondido.
+- **Quem sai da equipe:** apague o `<li>` e a foto em `img/equipe/` (o arquivo continuaria acessível pelo
+  endereço). O contador "1 / N" do carrossel se ajusta sozinho; atualize só o número inicial no HTML.
 
 ### E-book e cadastro (guia em PDF)
 Página: `public/guia-renegociacao-dividas-rurais.html` · PDF: `public/assets/docs/guia-renegociacao-dividas-rurais.pdf`.
