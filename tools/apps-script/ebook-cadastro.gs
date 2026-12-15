@@ -1,7 +1,11 @@
 /**
- * Cadastro dos e-books do site → planilha do Google (Apps Script).
+ * Cadastro dos e-books e da newsletter do site → planilha do Google (Apps Script).
  *
- * Recebe o formulário da página do guia e grava em 3 abas desta planilha:
+ * Recebe dois tipos de cadastro:
+ *   - guia (página do e-book): libera o download, com newsletter e pedido de contato opcionais;
+ *   - só newsletter (quadro "Receba os próximos artigos" no fim dos artigos e na página do blog):
+ *     vai para a aba Downloads com ebook = CONFIG.NEWSLETTER_ORIGEM e recebe um e-mail de boas-vindas.
+ * Grava em 3 abas desta planilha:
  *   - Downloads:     todo mundo que baixou (com a prova do consentimento). NÃO vai para o funil de vendas.
  *   - Contatos:      só quem marcou "Quero falar com a equipe", no formato do modelo de contatos do LuviAdv.
  *   - Oportunidades: as mesmas pessoas, no formato do modelo de oportunidades do LuviAdv.
@@ -39,11 +43,15 @@ const CONFIG = {
   TAGS_CONTATO: 'ebook, site',
   TIPO_PESSOA: 'PF',
   // versão da Política de Privacidade em vigor (atualize quando a política mudar)
-  POLITICA: 'Política de Privacidade de 27/11/2026',
-  MESES_GUARDA: 12,                     // quem só baixou é apagado depois disso (quem assinou a newsletter fica)
+  POLITICA: 'Política de Privacidade de 15/12/2026',
+  MESES_GUARDA: 12,
+  // e-mails de boas-vindas por dia (protege a cota de 300/dia da Brevo, que também envia o guia)
+  BOAS_VINDAS_POR_DIA: 60,                     // quem só baixou é apagado depois disso (quem assinou a newsletter fica)
   FUSO: 'America/Sao_Paulo',
   // e-books aceitos: identificador enviado pelo site → nome que aparece na planilha e no LuviAdv
   EBOOKS: { 'renegociacao-dividas-rurais': 'Renegociação de Dívidas Rurais' },
+  // o que aparece na coluna ebook da aba Downloads para quem só assinou a newsletter
+  NEWSLETTER_ORIGEM: 'Só newsletter (assinatura no site)',
   // endereço do PDF de cada e-book (vai no e-mail do guia). Se o domínio do site mudar, mude aqui.
   PDFS: { 'renegociacao-dividas-rurais': 'https://matheusribeiroadv.com.br/assets/docs/guia-renegociacao-dividas-rurais.pdf' },
   SITE: 'https://matheusribeiroadv.com.br',
@@ -57,6 +65,10 @@ const TEXTOS = {
     ebook: 'Concordo com o uso do meu nome e e-mail para receber este guia, conforme a Política de Privacidade.',
     newsletter: 'Quero receber novos artigos do blog por e-mail.',
     contato: 'Quero falar com a equipe sobre o tema e autorizo o contato pelo WhatsApp informado.',
+  },
+  // quadro de assinatura da newsletter (artigos e página do blog)
+  n1: {
+    newsletter: 'Quero receber os novos artigos do blog por e-mail e concordo com o uso do meu nome e e-mail para isso, conforme a Política de Privacidade.',
   },
 };
 
@@ -145,6 +157,7 @@ function telefoneBR(v) {
 
 function validar(d) {
   if (!d || typeof d !== 'object') return { ok: false, erro: 'dados' };
+  if (d.tipo === 'newsletter') return validarNewsletter(d);
   const textos = TEXTOS[d.textos];
   const ebook = CONFIG.EBOOKS[d.ebook];
   if (!textos || !ebook) return { ok: false, erro: 'ebook' };
@@ -169,6 +182,24 @@ function validar(d) {
   };
 }
 
+// cadastro só da newsletter: nome, e-mail e a caixa de autorização (obrigatória)
+function validarNewsletter(d) {
+  const textos = TEXTOS[d.textos];
+  if (!textos || !textos.newsletter || textos.ebook) return { ok: false, erro: 'dados' };
+  const nome = limpo(d.nome, 120);
+  if (nome.replace(/[^A-Za-zÀ-ÿ]/g, '').length < 3) return { ok: false, erro: 'nome' };
+  const email = limpo(d.email, 254).toLowerCase();
+  if (!/^[^\s@'"<>]+@[^\s@'"<>]+\.[a-z]{2,}$/i.test(email)) return { ok: false, erro: 'email' };
+  if (d.aceite !== true) return { ok: false, erro: 'aceite' };
+  return {
+    ok: true,
+    dados: {
+      tipo: 'newsletter', ebookId: 'newsletter', ebook: CONFIG.NEWSLETTER_ORIGEM, nome, email,
+      contato: false, whatsapp: '', textos, newsletter: true, pagina: limpo(d.pagina, 200),
+    },
+  };
+}
+
 function porCabecalho(cab, valores) {
   return cab.map(c => (c in valores ? valores[c] : ''));
 }
@@ -177,7 +208,7 @@ function porCabecalho(cab, valores) {
 function montarLinhas(v, agora, fmt) {
   const dataHora = fmt(agora, 'dd/MM/yyyy HH:mm:ss');
   const data = fmt(agora, 'dd/MM/yyyy');
-  const aceitos = [v.textos.ebook];
+  const aceitos = v.tipo === 'newsletter' ? [] : [v.textos.ebook];
   if (v.newsletter) aceitos.push(v.textos.newsletter);
   if (v.contato) aceitos.push(v.textos.contato);
   const consentimentos = aceitos.map(t => `"${t}"`).join(' | ');
@@ -266,6 +297,39 @@ function emailDoGuia(nomeDigitado, ebook, urlPdf) {
       '</td></tr>' +
       '<tr><td style="padding:18px 28px;background:#f8f5f0;border-top:1px solid #eadfd2">' +
       `<p style="${miudo}">Você recebeu este e-mail porque pediu o guia em nosso site. Se não foi você, basta ignorar esta mensagem.</p>` +
+      `<p style="${miudo}">MRA Advogados &amp; Associados · Matheus Ribeiro Sociedade Individual de Advocacia · OAB/GO nº 6.080<br>` +
+      'Alameda das Rosas, 1461, Setor Oeste, Goiânia-GO · ' +
+      `<a href="${CONFIG.SITE}/privacidade" style="color:#81532f">Política de Privacidade</a></p>` +
+      '</td></tr></table></td></tr></table></body></html>',
+  };
+}
+
+// boas-vindas a quem assinou só a newsletter (informativo: sem oferta de serviço — Provimento 205 da OAB)
+function emailBoasVindas(nomeDigitado) {
+  const primeiro = nomeTitulo(nomeDigitado).split(' ')[0] || '';
+  const ola = primeiro ? `Olá, ${escHtml(primeiro)}!` : 'Olá!';
+  const p = 'margin:0 0 16px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.6;color:#2b2620';
+  const miudo = 'margin:0 0 8px;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.5;color:#6b5d4f';
+  return {
+    subject: 'Inscrição confirmada: artigos do blog MRA',
+    htmlContent:
+      '<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">' +
+      '<meta name="viewport" content="width=device-width,initial-scale=1"></head>' +
+      '<body style="margin:0;padding:0;background:#f3eee6">' +
+      '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f3eee6"><tr><td align="center" style="padding:24px 12px">' +
+      '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-radius:12px;overflow:hidden">' +
+      '<tr><td style="background:#211811;padding:22px 28px;font-family:Georgia,\'Times New Roman\',serif;font-size:20px;color:#dcc1a2;letter-spacing:.5px">' +
+      'MRA Advogados &amp; Associados</td></tr>' +
+      '<tr><td style="padding:28px">' +
+      `<p style="${p}">${ola}</p>` +
+      `<p style="${p}">Sua inscrição para receber os artigos do nosso blog está confirmada. A cada artigo novo, você recebe um e-mail com o resumo e o link para ler.</p>` +
+      `<p style="${p}">Os artigos tratam de crédito rural, renegociação de dívidas e dos direitos do produtor diante dos bancos, sempre com conteúdo informativo.</p>` +
+      '<p style="margin:24px 0"><a href="' + CONFIG.SITE + '/blog/?utm_source=newsletter&amp;utm_medium=email&amp;utm_campaign=boas-vindas" style="display:inline-block;background:#b97c4e;color:#ffffff;' +
+      'font-family:Arial,Helvetica,sans-serif;font-size:16px;font-weight:bold;text-decoration:none;padding:14px 26px;border-radius:999px">' +
+      'Ver os artigos do blog</a></p>' +
+      '</td></tr>' +
+      '<tr><td style="padding:18px 28px;background:#f8f5f0;border-top:1px solid #eadfd2">' +
+      `<p style="${miudo}">Você recebeu este e-mail porque se inscreveu em nosso site. Se não foi você, responda a esta mensagem e retiramos o seu e-mail da lista. Cada edição tem, no rodapé, o link para cancelar a inscrição.</p>` +
       `<p style="${miudo}">MRA Advogados &amp; Associados · Matheus Ribeiro Sociedade Individual de Advocacia · OAB/GO nº 6.080<br>` +
       'Alameda das Rosas, 1461, Setor Oeste, Goiânia-GO · ' +
       `<a href="${CONFIG.SITE}/privacidade" style="color:#81532f">Política de Privacidade</a></p>` +
@@ -388,6 +452,45 @@ function brevoEnviarGuia(email, nomeDigitado, ebookId, ebook) {
   }
 }
 
+// e-mail que já saiu da newsletter (cancelou ou foi bloqueado na Brevo)? Quem cancelou só volta pedindo ao
+// escritório: um cadastro no site não reinscreve, porque qualquer pessoa pode digitar o e-mail de outra.
+function brevoJaCancelou(email) {
+  try {
+    const r = brevo('get', '/contacts/' + encodeURIComponent(email));
+    if (r.codigo !== 200 || !r.dados) return false;            // 404: e-mail novo na Brevo
+    return Object.keys(canceladosNaBrevo([r.dados], brevoConfig().lista)).length > 0;
+  } catch (e) {
+    console.error('brevoJaCancelou', e);
+    return false;
+  }
+}
+
+// conta os e-mails de boas-vindas do dia; acima do limite, não envia (a inscrição vale do mesmo jeito)
+function cotaBoasVindas() {
+  const props = PropertiesService.getScriptProperties();
+  const chave = 'boasvindas_' + Utilities.formatDate(new Date(), CONFIG.FUSO, 'yyyyMMdd');
+  const n = Number(props.getProperty(chave) || 0);
+  if (n >= CONFIG.BOAS_VINDAS_POR_DIA) return false;
+  props.setProperty(chave, String(n + 1));
+  return true;
+}
+
+// e-mail de boas-vindas da newsletter (transacional; conta nos 300 envios por dia do plano grátis)
+function brevoBoasVindas(email, nomeDigitado) {
+  if (!cotaBoasVindas()) return 'Não enviadas (limite diário)';
+  try {
+    const m = emailBoasVindas(nomeDigitado);
+    const r = brevo('post', '/smtp/email', {
+      sender: CONFIG.REMETENTE, replyTo: CONFIG.REMETENTE, to: [{ email }],
+      subject: m.subject, htmlContent: m.htmlContent, tags: ['newsletter', 'boas-vindas'],
+    });
+    return r.codigo === 201 ? 'Boas-vindas enviadas' : erroBrevo(r);
+  } catch (e) {
+    console.error('brevoBoasVindas', e);
+    return 'ERRO: ' + e.message;
+  }
+}
+
 function doGet() {
   return json({ ok: true, servico: 'cadastro de e-books MRA' });
 }
@@ -418,8 +521,13 @@ function doPost(e) {
     // Brevo (se configurada): newsletter na hora e o link do guia por e-mail. Falha não impede o cadastro.
     let naBrevo = '', guia = '';
     if (brevoConfig()) {
-      if (v.newsletter) naBrevo = brevoInscrever(v.email, nomeTitulo(v.nome));
-      guia = brevoEnviarGuia(v.email, v.nome, v.ebookId, v.ebook);
+      if (v.newsletter) {
+        naBrevo = brevoJaCancelou(v.email) ? 'Não — já tinha cancelado; reinscrever só a pedido, pelo contato@'
+          : brevoInscrever(v.email, nomeTitulo(v.nome));
+      }
+      // só newsletter: boas-vindas (só se entrou na lista); guia: o link do PDF
+      if (v.tipo === 'newsletter') guia = naBrevo === 'Sim' ? brevoBoasVindas(v.email, v.nome) : '';
+      else guia = brevoEnviarGuia(v.email, v.nome, v.ebookId, v.ebook);
     }
     linhas.Downloads[CAB.Downloads.indexOf('na_brevo')] = naBrevo;
     linhas.Downloads[CAB.Downloads.indexOf('guia_por_email')] = guia;
@@ -442,6 +550,7 @@ function doPost(e) {
     } finally {
       lock.releaseLock();
     }
+    if (v.tipo === 'newsletter') return json({ ok: true, boasVindas: guia === 'Boas-vindas enviadas' });
     return json({ ok: true, guiaPorEmail: guia === 'Enviado' });
   } catch (err) {
     console.error(err);
@@ -661,4 +770,6 @@ function limpar() {
     return false;
   });
   props.setProperty('temporarios', JSON.stringify(ficam));
+  const hoje = 'boasvindas_' + Utilities.formatDate(agora, CONFIG.FUSO, 'yyyyMMdd');
+  props.getKeys().filter(k => k.startsWith('boasvindas_') && k !== hoje).forEach(k => props.deleteProperty(k));
 }

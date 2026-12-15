@@ -162,6 +162,45 @@
         </div>
       </div>
 
+      <!-- Assinatura da newsletter (newsletter.js → planilha do guia, tipo "newsletter"; texto da caixa = TEXTOS.n1 do script) -->
+      <aside class="nl-box" hidden data-origem="artigo" aria-labelledby="nlTitulo">
+        <div class="nl-intro">
+          <span class="post-tag">Newsletter</span>
+          <h3 class="nl-titulo" id="nlTitulo">Receba os próximos artigos por e-mail</h3>
+          <p>Um e-mail a cada artigo novo sobre crédito rural e dívidas do produtor. Só conteúdo informativo. Cancele quando quiser.</p>
+        </div>
+        <form class="lead-form nl-form" method="post" novalidate data-endpoint="https://script.google.com/macros/s/AKfycbyIfAYX5WQtevoxn0p5XfBj0ux3AWceVtx-pcWZu2dNZunaXKashESYiKJ-AiGBnULT/exec" data-turnstile="0x4AAAAAAGFkToVBvD-7HpxT" data-textos="n1">
+          <input type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" />
+          <div class="lead-grid">
+            <div class="field">
+              <label for="nlNome">Nome</label>
+              <input id="nlNome" name="nome" type="text" autocomplete="name" required maxlength="120" placeholder="Seu nome" aria-describedby="nlNomeErro" />
+              <span class="field-error" id="nlNomeErro"></span>
+            </div>
+            <div class="field">
+              <label for="nlEmail">E-mail</label>
+              <input id="nlEmail" name="email" type="email" inputmode="email" autocomplete="email" required maxlength="254" placeholder="seuemail@exemplo.com" aria-describedby="nlEmailErro" />
+              <span class="field-error" id="nlEmailErro"></span>
+            </div>
+          </div>
+          <div class="field eb-field nl-aceite">
+            <label class="eb-check">
+              <input type="checkbox" name="aceite" required aria-describedby="nlAceiteErro" />
+              <span>Quero receber os novos artigos do blog por e-mail e concordo com o uso do meu nome e e-mail para isso, conforme a <a href="/privacidade" target="_blank" rel="noopener">Política de Privacidade</a>.</span>
+            </label>
+            <span class="field-error" id="nlAceiteErro"></span>
+          </div>
+          <div class="nl-captcha"></div>
+          <button type="submit" class="btn btn-primary lead-submit">Assinar a newsletter</button>
+          <p class="lead-status" role="status" aria-live="polite"></p>
+        </form>
+        <div class="nl-pronto" hidden>
+          <p class="nl-pronto-titulo" tabindex="-1">Inscrição confirmada.</p>
+          <p>Você vai receber um e-mail a cada artigo novo do blog.</p>
+          <p class="nl-pronto-email" hidden>Enviamos uma mensagem de boas-vindas para o seu e-mail. Se não chegar em alguns minutos, confira a caixa de spam.</p>
+        </div>
+      </aside>
+
       <!-- Aviso de conformidade -->
       <p class="article-disclaimer">
         Este conteúdo tem caráter exclusivamente informativo e não constitui consulta ou parecer jurídico,
@@ -241,5 +280,6 @@
   </a>
 
   <script src="/assets/js/pages.js"></script>
+  <script src="/assets/js/newsletter.js" defer></script>
 </body>
 </html>

@@ -98,7 +98,7 @@
   </header>
 
   <main class="blog-main" id="conteudo" tabindex="-1">
-    <!-- Topo: título e índice (total de artigos e temas — atualize os números ao publicar um artigo) -->
+    <!-- Topo: título do blog. Os temas e as contagens ficam no filtro (blog-filtro.js), montado sozinho a partir dos artigos. -->
     <section class="blog-banner">
       <div class="container blog-banner-grid">
         <div>
@@ -109,30 +109,20 @@
           <h1 class="blog-title">Blog</h1>
           <p class="blog-lead">Conteúdo informativo sobre Direito Bancário do Agronegócio — para o produtor rural entender seus direitos diante dos bancos.</p>
         </div>
-        <aside class="blog-indice" aria-label="Índice do blog">
-          <span class="blog-total">6<small>artigos publicados</small></span>
-          <ul>
-            <li><span class="post-tag">Crédito rural</span><span>1</span></li>
-            <li><span class="post-tag">Garantias rurais</span><span>1</span></li>
-            <li><span class="post-tag">Renegociação de dívidas</span><span>3</span></li>
-            <li><span class="post-tag">Revisão de contratos</span><span>1</span></li>
-          </ul>
-          <!-- Card do guia em PDF (estilos .guia-card no article.css; o mesmo bloco aparece na home) -->
-          <a class="guia-card" href="/guia-renegociacao-dividas-rurais" data-umami-event="blog-guia">
-            <img src="/assets/img/blog/guia-renegociacao-capa.webp" width="400" height="566" alt="" />
-            <span class="guia-card-txt">
-              <span class="guia-card-rot">Guia em PDF</span>
-              <strong>Renegociação de dívidas rurais: como pedir direto ao seu banco</strong>
-              <span class="guia-card-ler">Receber o guia <span aria-hidden="true">→</span></span>
-            </span>
-          </a>
-        </aside>
       </div>
     </section>
 
     <!-- Artigos: o mais recente em destaque (placa de bronze); ao publicar um novo, ele entra aqui
          e o que estava em destaque desce para "Artigos anteriores" (vira uma .post-linha). -->
     <section class="container blog-lista" aria-label="Artigos">
+      <!-- Filtro por tema: o blog-filtro.js monta os botões a partir da categoria (.post-tag) de cada artigo,
+           com as contagens. Sem JavaScript, o filtro não aparece e todos os artigos ficam visíveis. -->
+      <div class="blog-filtro" hidden>
+        <span class="blog-filtro-rot" id="blogFiltroRot">Filtrar por tema</span>
+        <div class="blog-filtro-chips" role="group" aria-labelledby="blogFiltroRot"></div>
+      </div>
+      <p class="sr-only" id="blogFiltroAviso" role="status" aria-live="polite"></p>
+
       <div class="reveal">
         <article class="post-destaque">
           <a href="/blog/renegociacao-dividas-rurais-lei-15577">
@@ -253,6 +243,57 @@
         <!-- ===== FIM DO MODELO ===== -->
       </div>
     </section>
+    <!-- Guia em PDF e newsletter, lado a lado depois da lista (empilham no celular) -->
+    <section class="container blog-extras" aria-label="Guia e newsletter">
+      <!-- Card do guia em PDF (estilos .guia-card no article.css) -->
+      <a class="guia-card guia-card--grande" href="/guia-renegociacao-dividas-rurais" data-umami-event="blog-guia">
+        <img src="/assets/img/blog/guia-renegociacao-capa.webp" width="400" height="566" alt="" />
+        <span class="guia-card-txt">
+          <span class="guia-card-rot">Guia em PDF</span>
+          <strong>Renegociação de dívidas rurais: como pedir direto ao seu banco</strong>
+          <span class="guia-card-desc">Quem pode pedir, documentos, laudo técnico e um modelo de requerimento para preencher no próprio PDF.</span>
+          <span class="guia-card-ler">Receber o guia <span aria-hidden="true">→</span></span>
+        </span>
+      </a>
+      <!-- Assinatura da newsletter (newsletter.js → planilha do guia, tipo "newsletter"; texto da caixa = TEXTOS.n1 do script) -->
+      <aside class="nl-box nl-box--blog" hidden data-origem="blog" aria-labelledby="nlbTitulo">
+        <div class="nl-intro">
+          <span class="post-tag">Newsletter</span>
+          <h3 class="nl-titulo" id="nlbTitulo">Receba os próximos artigos por e-mail</h3>
+          <p>Um e-mail a cada artigo novo sobre crédito rural e dívidas do produtor. Só conteúdo informativo. Cancele quando quiser.</p>
+        </div>
+        <form class="lead-form nl-form" method="post" novalidate data-endpoint="https://script.google.com/macros/s/AKfycbyIfAYX5WQtevoxn0p5XfBj0ux3AWceVtx-pcWZu2dNZunaXKashESYiKJ-AiGBnULT/exec" data-turnstile="0x4AAAAAAGFkToVBvD-7HpxT" data-textos="n1">
+          <input type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" />
+          <div class="lead-grid">
+            <div class="field">
+              <label for="nlbNome">Nome</label>
+              <input id="nlbNome" name="nome" type="text" autocomplete="name" required maxlength="120" placeholder="Seu nome" aria-describedby="nlbNomeErro" />
+              <span class="field-error" id="nlbNomeErro"></span>
+            </div>
+            <div class="field">
+              <label for="nlbEmail">E-mail</label>
+              <input id="nlbEmail" name="email" type="email" inputmode="email" autocomplete="email" required maxlength="254" placeholder="seuemail@exemplo.com" aria-describedby="nlbEmailErro" />
+              <span class="field-error" id="nlbEmailErro"></span>
+            </div>
+          </div>
+          <div class="field eb-field nl-aceite">
+            <label class="eb-check">
+              <input type="checkbox" name="aceite" required aria-describedby="nlbAceiteErro" />
+              <span>Quero receber os novos artigos do blog por e-mail e concordo com o uso do meu nome e e-mail para isso, conforme a <a href="/privacidade" target="_blank" rel="noopener">Política de Privacidade</a>.</span>
+            </label>
+            <span class="field-error" id="nlbAceiteErro"></span>
+          </div>
+          <div class="nl-captcha"></div>
+          <button type="submit" class="btn btn-primary lead-submit">Assinar a newsletter</button>
+          <p class="lead-status" role="status" aria-live="polite"></p>
+        </form>
+        <div class="nl-pronto" hidden>
+          <p class="nl-pronto-titulo" tabindex="-1">Inscrição confirmada.</p>
+          <p>Você vai receber um e-mail a cada artigo novo do blog.</p>
+          <p class="nl-pronto-email" hidden>Enviamos uma mensagem de boas-vindas para o seu e-mail. Se não chegar em alguns minutos, confira a caixa de spam.</p>
+        </div>
+      </aside>
+    </section>
   </main>
 
   <!-- Footer -->
@@ -314,5 +355,7 @@
   </a>
 
   <script src="/assets/js/pages.js"></script>
+  <script src="/assets/js/newsletter.js" defer></script>
+  <script src="/assets/js/blog-filtro.js" defer></script>
 </body>
 </html>

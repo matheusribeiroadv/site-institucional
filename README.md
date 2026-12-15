@@ -86,13 +86,19 @@ Netlify → equipe → *Usage & billing*.
    - o artigo novo entra na placa de destaque (`.post-destaque`): troque link, capa, categoria, título, resumo e data;
    - o artigo que estava em destaque desce para "Artigos anteriores": duplique o modelo `.post-linha`
      (o mais novo fica em cima);
-   - no topo, atualize o índice: o total em `.blog-total` e a contagem de cada tema (um tema novo vira um `<li>`).
+   - o filtro por tema (`assets/js/blog-filtro.js`) se monta sozinho a partir da categoria (`.post-tag`) de cada
+     artigo, com as contagens: não há números para atualizar, e um tema novo vira botão automaticamente.
 5. Atualize a placa do bloco "Do nosso Blog" em `public/index.html` (mesma estrutura do destaque, com `<h3>`).
 6. Inclua o endereço em `public/sitemap.xml`, com `<lastmod>` (data de publicação), e
    atualize o `<lastmod>` da linha do `/blog/` para a mesma data.
 7. Revise o texto com as **regras de conteúdo** abaixo antes de publicar.
 8. Depois do deploy, no Search Console: cole o endereço do artigo em **Inspeção de URL** e
    clique em **Solicitar indexação**. Faça o mesmo com `/blog/`.
+9. Rode `python tools/email/quadro-newsletter.py` na raiz do repositório: coloca no artigo novo o quadro
+   "Receba os próximos artigos por e-mail" (não duplica nos que já têm).
+10. Newsletter: crie o **rascunho** da edição do artigo na Brevo (veja "Modelo da newsletter" na seção
+   da Brevo), mande um teste para você e, depois de conferir, envie para a lista "Newsletter do blog".
+   A newsletter nunca é enviada sozinha: cada edição passa por revisão antes do envio.
 
 **Capa "viajando":** ao clicar num card do blog, a imagem cresce até virar a capa do artigo (e volta no "voltar").
 Não há passo extra: o par é achado sozinho, desde que o card tenha a `<img>` **dentro** do link para o artigo
@@ -287,6 +293,16 @@ fica em `tools/email/newsletter-modelo.html`. Visual do site: cabeçalho bronze-
 (`assets/img/marca/logo-mra.png`), títulos em Cormorant Garamond, botões cobre (#81532F). A cada edição:
 título, resumo, link do artigo e a capa **em JPG ou PNG** (WebP não funciona em e-mail) no lugar da fachada.
 O rodapé (OAB, endereço, motivo do recebimento, cancelamento) não muda.
+**Assinatura direta da newsletter:** o quadro "Receba os próximos artigos por e-mail" fica no fim de cada artigo
+(antes do aviso de conformidade) e no fim da página do blog. É montado por `tools/email/quadro-newsletter.py` e
+tratado por `assets/js/newsletter.js`, com o mesmo endereço do script e o mesmo anti-robô do guia. O script da planilha
+recebe esse cadastro como tipo `newsletter`: grava na aba Downloads com `ebook` = "Só newsletter (assinatura no site)",
+o texto da autorização (TEXTOS.n1) e a versão da política, inscreve na lista da Brevo e manda um e-mail de boas-vindas
+(coluna `guia_por_email` = "Boas-vindas enviadas"). Não vai para o LuviAdv. O texto da caixa no site precisa ser igual
+ao de TEXTOS.n1; se mudar um, mude o outro e crie uma versão nova (n2).
+Cada edição fica salva em `tools/email/edicoes/` (ex.: `2026-12-lei-15577.html`), com os links do artigo
+marcados com `?utm_source=newsletter&utm_medium=email&utm_campaign=<endereço do artigo>`, para medir as visitas
+vindas da newsletter. O Instagram vai como link de texto (a imagem do ícone no modelo está vazia).
 
 **Textos das caixas = prova do consentimento:** a página e o script (`TEXTOS.v1`) precisam ter o **mesmo** texto.
 Para mudar um texto:

@@ -466,3 +466,82 @@ body.blog-page{ background:var(--brown-deep); }
   .guia-capa{ max-width:190px; }
   .guia-form{ padding:26px 20px 22px; }
 }
+
+/* ===================================================================
+   Newsletter: quadro "Receba os próximos artigos por e-mail" (newsletter.js)
+   Artigos: antes do aviso de conformidade. Página do blog: depois da lista de artigos.
+   =================================================================== */
+.nl-box{
+  width:calc(100% - 48px); max-width:612px; margin:44px auto 0; padding:30px 30px 24px;
+  border-radius:20px; border:1px solid var(--glass-border);
+  background:
+    radial-gradient(120% 140% at 100% 0%, rgba(185,124,78,.13), transparent 60%),
+    rgba(255,255,255,.03);
+}
+.nl-titulo{ font-size:1.6rem; line-height:1.2; color:var(--cream); margin-top:10px; }
+.nl-intro p{ margin:8px 0 20px; color:rgba(243,238,230,.78); }
+.nl-aceite{ margin-top:16px; }
+.nl-captcha{ margin-top:14px; }
+.nl-captcha:empty{ display:none; }
+.nl-pronto{ text-align:center; padding:4px 0; }
+.nl-pronto-titulo{ font-family:'Cormorant Garamond', serif; font-size:1.6rem; color:var(--cream); outline:none; }
+.nl-pronto p + p{ margin-top:8px; color:rgba(243,238,230,.78); }
+.nl-pronto [hidden]{ display:none; }
+
+/* página do blog: guia em PDF e newsletter lado a lado, depois da lista de artigos */
+.blog-extras{
+  display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:28px; align-items:stretch;
+  padding-bottom:88px;
+}
+.blog-extras .nl-box--blog{ width:auto; max-width:none; margin:0; }
+.guia-card--grande{
+  margin-top:0; grid-template-columns:120px minmax(0,1fr); gap:24px; align-content:center;
+  padding:28px; border-radius:20px;
+}
+.guia-card--grande img{ width:120px; }
+.guia-card--grande strong{ font-size:1.55rem; line-height:1.2; }
+.guia-card--grande .guia-card-ler{ font-size:.95rem; }
+.guia-card-desc{ display:none; }
+.guia-card--grande .guia-card-desc{ display:block; font-size:.93rem; line-height:1.55; color:rgba(243,238,230,.74); margin:2px 0 6px; }
+@media (max-width:900px){
+  .blog-extras{ grid-template-columns:minmax(0,1fr); gap:20px; padding-bottom:64px; }
+}
+@media (max-width:560px){
+  .guia-card--grande{ grid-template-columns:84px minmax(0,1fr); gap:16px; padding:20px; }
+  .guia-card--grande img{ width:84px; }
+  .guia-card--grande strong{ font-size:1.25rem; }
+}
+
+@media (max-width:560px){
+  .nl-box{ padding:26px 20px 20px; }
+  .nl-box .lead-grid{ grid-template-columns:1fr; }
+}
+
+/* ===================================================================
+   Página do blog: filtro por tema (blog-filtro.js)
+   =================================================================== */
+.blog-filtro{ display:flex; flex-wrap:wrap; align-items:center; gap:14px 18px; margin:0 0 36px; }
+.blog-filtro[hidden],.blog-lista [hidden]{ display:none !important; }
+.blog-filtro-rot{ font-size:.75rem; font-weight:500; letter-spacing:.18em; text-transform:uppercase; color:var(--muted); }
+.blog-filtro-chips{ display:flex; flex-wrap:wrap; gap:10px; }
+.blog-chip{
+  display:inline-flex; align-items:center; gap:9px; min-height:44px; padding:8px 18px;
+  border-radius:999px; border:1px solid var(--glass-border); background:rgba(255,255,255,.03);
+  color:var(--copper-light); font-family:inherit; font-size:.92rem; letter-spacing:.01em; cursor:pointer;
+  transition:border-color .2s, background .2s, color .2s;
+}
+.blog-chip-n{ font-size:.78rem; color:var(--muted); font-variant-numeric:lining-nums tabular-nums; }
+@media (hover:hover){ .blog-chip:hover{ border-color:var(--copper); } }
+.blog-chip:focus-visible{ outline:2px solid var(--copper-hi); outline-offset:3px; }
+.blog-chip[aria-pressed="true"]{ background:var(--copper); border-color:var(--copper); color:var(--brown-deep); }
+.blog-chip[aria-pressed="true"] .blog-chip-n{ color:rgba(33,24,17,.72); }
+@media (max-width:560px){
+  /* celular: os temas numa faixa só, que rola para o lado (sem empurrar os artigos para baixo) */
+  .blog-filtro{ gap:10px; margin-bottom:28px; }
+  .blog-filtro-chips{
+    flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch;
+    width:calc(100% + 24px); margin-right:-24px; padding-right:24px; scroll-padding-left:0;
+  }
+  .blog-filtro-chips::-webkit-scrollbar{ display:none; }
+  .blog-chip{ flex:none; padding:8px 14px; font-size:.88rem; white-space:nowrap; }
+}
