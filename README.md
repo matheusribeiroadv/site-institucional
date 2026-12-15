@@ -122,15 +122,15 @@ Ao trocar, gere todas:
 |---|---|---|
 | Foto do topo (fachada) | `site/hero-fachada.webp` (2400px, **com** a placa MRA; computador, texto centralizado), `hero-fachada-sem-placa.webp` (2200px; tablet e telas estreitas/altas, texto à esquerda) e `hero-fachada-mobile.webp` (foto vertical sem a placa, 619×1500) | `main.css` (`.hero-bg` e a media query `(min-width:1025px) and (min-aspect-ratio:5/4)`) e os 3 `preload` no `<head>` do `index.html` |
 | Foto de Nossa Essência (escritório completo) | `site/escritorio/essencia-recepcao-1800.webp` e `-900.webp` | `srcset` no `index.html` (`.ess-foto`) |
-| Percurso "Nosso espaço" | `site/escritorio/percurso-<parada>-1600.webp` e `-900.webp` (fachada, recepcao, espera) | `index.html` (`.slide`, com `data-full` = foto de 1600 para a tela cheia) |
-| Fachada do Contato | `site/escritorio/fachada-frente.webp` (900px) | `index.html` (`.contato-local`) |
+| Percurso "Nosso espaço" | `site/escritorio/percurso-<parada>-1600.webp` e `-900.webp` (fachada, recepcao-2, espera, reuniao) | `index.html` (`.slide`, com `data-full` = foto de 1600 para a tela cheia) |
+| Vídeo do Contato ("Conheça o escritório") | `/assets/video/escritorio-percurso.mp4` (540×960, ~15 s, sem som, ~1,4 MB) e a capa `site/escritorio/video-percurso-capa.webp` | `index.html` (`.contato-video`); quem toca e pausa é o `main.js` (só baixa quando aparece na tela). Montado dos clipes do iPhone (4K HDR) com `tools/video/video_espaco.py` (ffmpeg do pacote `imageio-ffmpeg`, que converte o HDR para cor normal). Ao trocar, use um **nome novo** (cache de 30 dias, como as imagens) |
 | Textura das placas de bronze | `site/textura-grao.webp` (riscos de metal escovado) e `site/textura-patina.webp` (manchas) | variáveis `--plate-grain` e `--plate-patina` no `main.css` (cards, Nossa Essência, contato, blog, menu do celular, rodapé). São imagens prontas de propósito: a versão anterior, gerada pelo navegador (SVG com filtro de ruído), travava a rolagem no celular |
 
 **Incluir uma parada no percurso "Nosso espaço"** (ex.: uma foto nova do escritório):
 1. Gere a foto em 1600px e 900px de largura (`percurso-<nome>-1600.webp` / `-900.webp`) em `site/escritorio/`.
 2. No `index.html`, dentro de `#espaco`: um `<li>` com o botão da parada em `.paradas`, um `<figure class="slide">`
    no `.palco` (copie um existente e troque foto, título e legenda) e um botão em `.pontos`.
-3. Atualize o `--n` do `<div class="tour" ...>` (número de paradas) e os números "01 / 03" do contador.
+3. Atualize o `--n` do `<div class="tour" ...>` (número de paradas) e os números "01 / 04" do contador.
    O resto (fio de progresso, tela cheia, celular) se ajusta sozinho.
 | Imagem de compartilhamento (WhatsApp/redes) | `marca/og-image-mra.jpg` (1200×630) | `og:image` de cada página e JSON-LD |
 | Logo | `marca/mra-monograma.svg` (vetor: MRA + barra, degradê cobre) no rodapé; no cabeçalho e na 404 o mesmo desenho vai **embutido no HTML** (`<svg class="brand-mark">` / `class="err-mark"`), para poder ser animado; `marca/logo-mra.png` (o mesmo monograma em PNG) só nos dados estruturados | rodapé: tag `<img>`; cabeçalho: as 8 páginas e a 404 (ver "Logo que se desenha" abaixo); JSON-LD |

@@ -923,6 +923,27 @@ a:focus-visible{outline:2px solid var(--copper-light);outline-offset:3px;border-
 .contato-local figcaption{margin-top:12px;font-size:.86rem;line-height:1.55;color:rgba(243,238,230,.74)}
 .contato-local a{color:var(--copper-light);text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(220,193,162,.4)}
 .contato-local a:hover{text-decoration-color:var(--copper-light)}
+/* vídeo vertical do escritório: tela estreita à esquerda, endereço ao lado */
+.contato-video{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;align-items:center}
+.contato-video figcaption{margin-top:0}
+.cv-tela{position:relative;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:1px solid var(--card-border);background:var(--brown-deep)}
+.cv-video{display:block;width:100%;height:100%;object-fit:cover}
+.cv-titulo{display:block;margin-bottom:6px;font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-weight:600;line-height:1.2;color:var(--cream)}
+.cv-botao{
+  position:absolute;right:10px;bottom:10px;width:38px;height:38px;border-radius:50%;padding:0;cursor:pointer;
+  display:grid;place-items:center;color:var(--cream);
+  background:rgba(33,24,17,.62);border:1px solid rgba(220,193,162,.4);
+  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);transition:background .25s var(--ease);
+}
+.cv-botao:hover{background:rgba(33,24,17,.85)}
+.cv-botao:focus-visible{outline:2px solid var(--copper-light);outline-offset:3px}
+.cv-botao svg{width:16px;height:16px;grid-area:1/1}
+.cv-botao .cv-ic-pausa,.cv-tela.tocando .cv-ic-play{display:none}
+.cv-tela.tocando .cv-ic-pausa{display:block}
+@media (max-width:560px){
+  .contato-video{grid-template-columns:150px minmax(0,1fr);gap:18px}
+  .cv-titulo{font-size:1.2rem}
+}
 /* atalho para quem prefere conversar (no celular aparece ANTES do formulário) */
 .contato-alt{margin-top:28px;padding-top:22px;border-top:1px solid rgba(220,193,162,.16)}
 .contato-or{display:block;font-size:.9rem;color:var(--muted);margin-bottom:12px}

@@ -458,7 +458,7 @@
     <!-- Nosso espaço: percurso da rua até o atendimento. Computador: a seção fica presa na tela e as fotos
          trocam com a rolagem. Celular: fotos para deslizar. Para incluir uma parada: um <li> na lista,
          um <figure class="slide"> no palco, um botão em .pontos e o --n do .tour. -->
-    <div class="tour" id="espaco" style="--n:3">
+    <div class="tour" id="espaco" style="--n:4">
       <div class="tour-sticky">
         <div class="container">
           <div class="tour-grid">
@@ -471,6 +471,7 @@
                   <li><button type="button" class="parada on" aria-current="step"><span class="num">01</span><span class="nome">A fachada</span></button></li>
                   <li><button type="button" class="parada"><span class="num">02</span><span class="nome">A recepção</span></button></li>
                   <li><button type="button" class="parada"><span class="num">03</span><span class="nome">A sala de espera</span></button></li>
+                  <li><button type="button" class="parada"><span class="num">04</span><span class="nome">A sala de reunião</span></button></li>
                 </ol>
               </div>
               <p class="legenda" aria-live="polite">Alameda das Rosas, 1461, no Setor Oeste de Goiânia. Pedra, madeira e jardim na chegada. <a href="https://www.google.com/maps/search/?api=1&amp;query=Alameda+das+Rosas%2C+1461%2C+Setor+Oeste%2C+Goi%C3%A2nia+-+GO%2C+74125-010" target="_blank" rel="noopener" data-umami-event="como-chegar">Como chegar →</a></p>
@@ -488,15 +489,15 @@
                   <figcaption><span class="num">01</span><h3>A fachada</h3>
                     <p class="cap-texto">Alameda das Rosas, 1461, no Setor Oeste de Goiânia. Pedra, madeira e jardim na chegada. <a href="https://www.google.com/maps/search/?api=1&amp;query=Alameda+das+Rosas%2C+1461%2C+Setor+Oeste%2C+Goi%C3%A2nia+-+GO%2C+74125-010" target="_blank" rel="noopener" data-umami-event="como-chegar">Como chegar →</a></p></figcaption>
                 </figure>
-                <figure class="slide" data-full="/assets/img/site/escritorio/percurso-recepcao-1600.webp" data-titulo="A recepção">
+                <figure class="slide" data-full="/assets/img/site/escritorio/percurso-recepcao-2-1600.webp" data-titulo="A recepção">
                   <button type="button" class="abrir" aria-label="Ampliar foto: a recepção">
-                    <img src="/assets/img/site/escritorio/percurso-recepcao-1600.webp"
-                         srcset="/assets/img/site/escritorio/percurso-recepcao-900.webp 900w, /assets/img/site/escritorio/percurso-recepcao-1600.webp 1600w"
-                         sizes="(max-width: 900px) 86vw, 760px" width="1600" height="900" loading="lazy" style="object-position:48% center"
-                         alt="Balcão de pedra natural da recepção, sob o letreiro MRA na parede de pedra, ao lado da porta de madeira" />
+                    <img src="/assets/img/site/escritorio/percurso-recepcao-2-1600.webp"
+                         srcset="/assets/img/site/escritorio/percurso-recepcao-2-900.webp 900w, /assets/img/site/escritorio/percurso-recepcao-2-1600.webp 1600w"
+                         sizes="(max-width: 900px) 86vw, 760px" width="1600" height="900" loading="lazy"
+                         alt="Recepção do escritório: balcão de pedra natural diante da parede de pedra com o letreiro MRA iluminado, entre painéis de madeira" />
                   </button>
                   <figcaption><span class="num">02</span><h3>A recepção</h3>
-                    <p class="cap-texto">Madeira, pedra e luz natural no espaço onde os clientes são recebidos.</p></figcaption>
+                    <p class="cap-texto">Madeira, pedra e o letreiro iluminado no espaço onde os clientes são recebidos.</p></figcaption>
                 </figure>
                 <figure class="slide" data-full="/assets/img/site/escritorio/percurso-espera-1600.webp" data-titulo="A sala de espera">
                   <button type="button" class="abrir" aria-label="Ampliar foto: a sala de espera">
@@ -508,8 +509,18 @@
                   <figcaption><span class="num">03</span><h3>A sala de espera</h3>
                     <p class="cap-texto">Sofá diante de uma janela ampla, com luz natural, para aguardar o atendimento.</p></figcaption>
                 </figure>
+                <figure class="slide" data-full="/assets/img/site/escritorio/percurso-reuniao-1600.webp" data-titulo="A sala de reunião">
+                  <button type="button" class="abrir" aria-label="Ampliar foto: a sala de reunião">
+                    <img src="/assets/img/site/escritorio/percurso-reuniao-1600.webp"
+                         srcset="/assets/img/site/escritorio/percurso-reuniao-900.webp 900w, /assets/img/site/escritorio/percurso-reuniao-1600.webp 1600w"
+                         sizes="(max-width: 900px) 86vw, 760px" width="1600" height="900" loading="lazy"
+                         alt="Sala de reunião com mesa de tampo escuro, cadeiras estofadas e uma tela na parede de madeira" />
+                  </button>
+                  <figcaption><span class="num">04</span><h3>A sala de reunião</h3>
+                    <p class="cap-texto">Mesa ampla e tela para apresentar documentos durante as reuniões.</p></figcaption>
+                </figure>
                 <div class="palco-ui" aria-hidden="true">
-                  <span class="chip contador">01 / 03</span>
+                  <span class="chip contador">01 / 04</span>
                   <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>Ampliar</span>
                 </div>
               </div>
@@ -517,6 +528,7 @@
                 <button type="button" class="on" aria-label="Foto 1: a fachada"></button>
                 <button type="button" aria-label="Foto 2: a recepção"></button>
                 <button type="button" aria-label="Foto 3: a sala de espera"></button>
+                <button type="button" aria-label="Foto 4: a sala de reunião"></button>
               </div>
             </div>
           </div>
@@ -783,11 +795,22 @@
             <li><strong>Nossa equipe analisa</strong> as informações do seu caso.</li>
             <li><strong>Retornamos pelo WhatsApp</strong> informado para combinar os próximos passos.</li>
           </ol>
-          <!-- fachada: para quem vai ao escritório reconhecer a entrada -->
-          <figure class="contato-local">
-            <img src="/assets/img/site/escritorio/fachada-frente.webp" width="900" height="675" loading="lazy"
-                 alt="Entrada do escritório MRA Advogados &amp; Associados, com o letreiro no muro de pedra" />
+          <!-- vídeo curto do escritório (da fachada à sala de reunião), para quem vai ao escritório reconhecer a entrada.
+               Sem som, em loop; o main.js só baixa e toca quando o quadro aparece na tela (não toca para quem pede
+               menos movimento ou economia de dados: aí fica a capa e o botão de tocar). Trocar o vídeo = NOME NOVO. -->
+          <figure class="contato-local contato-video">
+            <div class="cv-tela">
+              <video class="cv-video" muted playsinline loop preload="none" width="540" height="960"
+                     poster="/assets/img/site/escritorio/video-percurso-capa.webp"
+                     data-src="/assets/video/escritorio-percurso.mp4"
+                     aria-label="Vídeo sem som do escritório: a fachada, o letreiro no muro, a porta de entrada, a recepção e a sala de reunião"></video>
+              <button type="button" class="cv-botao" aria-label="Tocar o vídeo" data-umami-event="video-escritorio">
+                <svg class="cv-ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>
+                <svg class="cv-ic-pausa" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg>
+              </button>
+            </div>
             <figcaption>
+              <span class="cv-titulo">Conheça o escritório</span>
               Alameda das Rosas, 1461 — Setor Oeste, <span class="nowrap">Goiânia-GO</span> ·
               <a href="https://www.google.com/maps/search/?api=1&amp;query=Alameda+das+Rosas%2C+1461%2C+Setor+Oeste%2C+Goi%C3%A2nia+-+GO%2C+74125-010"
                  target="_blank" rel="noopener" data-umami-event="como-chegar">Como chegar</a>

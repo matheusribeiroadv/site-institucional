@@ -708,3 +708,31 @@ window.matchMedia('(max-width: 1100px)').addEventListener('change', e => { if (!
   ativa(0, true);
   rolagem();
 })();
+
+// Vídeo do escritório (contato): só baixa e toca quando aparece na tela; pausa ao sair dela.
+// Quem pede menos movimento ou economia de dados vê a capa e toca pelo botão, se quiser.
+(function () {
+  const tela = document.querySelector('.cv-tela');
+  if (!tela) return;
+  const v = tela.querySelector('video');
+  const botao = tela.querySelector('.cv-botao');
+  const economia = !!(navigator.connection && navigator.connection.saveData);
+  let pausadoPorQuem = window.matchMedia('(prefers-reduced-motion: reduce)').matches || economia;
+  const carrega = () => { if (!v.getAttribute('src')) v.src = v.dataset.src; };
+  const toca = () => { carrega(); const p = v.play(); if (p && p.catch) p.catch(() => {}); };
+  const marca = () => {
+    const tocando = !v.paused;
+    tela.classList.toggle('tocando', tocando);
+    botao.setAttribute('aria-label', tocando ? 'Pausar o vídeo' : 'Tocar o vídeo');
+  };
+  v.addEventListener('play', marca);
+  v.addEventListener('pause', marca);
+  botao.addEventListener('click', () => {
+    if (v.paused) { pausadoPorQuem = false; toca(); } else { pausadoPorQuem = true; v.pause(); }
+  });
+  if (!('IntersectionObserver' in window)) return;   // navegador antigo: fica a capa e o botão
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting && !pausadoPorQuem) toca();
+    else if (!e.isIntersecting && !v.paused) v.pause();
+  }, { threshold: 0.35 }).observe(tela);
+})();
