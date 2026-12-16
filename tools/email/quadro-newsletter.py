@@ -74,6 +74,7 @@ for f in sorted(glob.glob('public/blog/*.html')):
         assert s.count(ancora) == 1, f
         s = s.replace(ancora, '      ' + quadro('artigo', 'nl', False).strip() + '\n\n' + ancora, 1)
     assert s.count(SCRIPT) == 1, f
-    s = s.replace(SCRIPT, SCRIPT + '\n  <script src="/assets/js/newsletter.js" defer></script>', 1)
+    if '/assets/js/newsletter.js' not in s:   # a página copiada de outro artigo já pode trazer o script
+        s = s.replace(SCRIPT, SCRIPT + '\n  <script src="/assets/js/newsletter.js" defer></script>', 1)
     open(f, 'w', encoding='utf-8', newline='').write(s)
     print('ok:', f)
