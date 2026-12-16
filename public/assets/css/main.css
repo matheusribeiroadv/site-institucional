@@ -800,7 +800,7 @@ a:focus-visible{outline:2px solid var(--copper-light);outline-offset:3px;border-
 }
 /* cargo em pêssego sólido (o degradê até o marrom cobre perdia contraste sobre a foto) */
 .team-carousel .tc-title{
-  font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;white-space:nowrap;
+  font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;line-height:1.45;
   color:var(--copper-light);
 }
 .team-carousel .tc-oab{
@@ -846,6 +846,12 @@ a:focus-visible{outline:2px solid var(--copper-light);outline-offset:3px;border-
   transition:opacity .35s var(--ease);
 }
 .team-carousel .tc-item[data-active] .tc-vname{opacity:0}
+/* 10 integrantes: no tablet o card aberto fica mais estreito e o espaço entre os fechados menor,
+   para os fechados não virarem frestas */
+@media (min-width:601px) and (max-width:1100px){
+  .team-carousel{--tc-w:280px;gap:8px}
+  .team-carousel .tc-vname{font-size:1rem}
+}
 
 @media (prefers-reduced-motion:reduce){
   .team-carousel .tc-name,.team-carousel .tc-title,.team-carousel .tc-oab{transition:none}

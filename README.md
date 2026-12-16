@@ -162,6 +162,9 @@ Sobre a logo:
 
 ### Equipe
 - Fotos em `public/assets/img/equipe/<nome>.webp`, com cartões em `public/index.html` (seção "Quem Somos").
+- **Fotos novas:** `python tools/video/fotos_equipe.py <pasta Tratadas> <yunet.onnx>` recorta cada foto pelo rosto
+  (mesmo enquadramento para todos, 788×1400). Ao trocar a foto de alguém, use um nome novo (ex.: `mike-2.webp`),
+  porque as imagens ficam 30 dias em cache. Quem não é advogado fica sem selo de OAB (o Nader usa o selo para o CREA).
 - **Ocultar alguém temporariamente:** envolva o `<li>` da pessoa em um comentário HTML
   (`<!-- ===== CARD OCULTO: Nome =====` antes e `===== FIM DO CARD OCULTO ===== -->` depois). Não use
   `hidden`: o carrossel continuaria passando pelo card escondido.
