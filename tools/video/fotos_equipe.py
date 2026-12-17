@@ -3,7 +3,8 @@
 # com o mesmo enquadramento das fotos antigas: rosto com ~17% da altura, centro a ~34% do topo.
 # Saída: 788x1400 WebP. Nomes novos a cada troca (as imagens ficam 30 dias em cache).
 #
-# uso: python tools/video/fotos_equipe.py <pasta Tratadas> <modelo yunet.onnx>
+# uso: python tools/video/fotos_equipe.py <pasta Tratadas> <modelo yunet.onnx> [arquivo de saída ...]
+#   sem a lista final, refaz todas; com ela, só as indicadas (ex.: everton-2.webp)
 #   modelo: face_detection_yunet_2023mar.onnx (github.com/opencv/opencv_zoo)
 import sys, glob
 import cv2, numpy as np
@@ -23,7 +24,7 @@ FOTOS = [
     ("Dr.Mayson", "2927", "mayson-2.webp"),
     ("Nader", "2942", "nader.webp"),
     ("Caio", "2904", "caio.webp"),
-    ("weverton", "2970", "everton.webp"),
+    ("weverton", "2957", "everton-2.webp"),
     ("F*bio", "2936", "fabio.webp"),   # pasta "Fábio" (acento decomposto no nome)
 ]
 
@@ -37,6 +38,8 @@ def rosto(img):
     return x + w / 2, y + h / 2, h
 
 for pasta, n, nome in FOTOS:
+    if sys.argv[3:] and nome not in sys.argv[3:]:
+        continue
     arq = glob.glob(f"{PASTA}/{pasta}/IMG_{n}_stories_9x16.jpg")[0]
     img = Image.open(arq).convert("RGB")
     W, H = img.size

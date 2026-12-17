@@ -165,6 +165,16 @@ Sobre a logo:
 - **Fotos novas:** `python tools/video/fotos_equipe.py <pasta Tratadas> <yunet.onnx>` recorta cada foto pelo rosto
   (mesmo enquadramento para todos, 788×1400). Ao trocar a foto de alguém, use um nome novo (ex.: `mike-2.webp`),
   porque as imagens ficam 30 dias em cache. Quem não é advogado fica sem selo de OAB (o Nader usa o selo para o CREA).
+- **Perfis (`/equipe/<nome>`):** os dados ficam na lista `PESSOAS` de `tools/equipe/perfis.py`; rode
+  `python tools/equipe/perfis.py` para gerar as páginas em `public/equipe/` e as imagens de compartilhamento em
+  `img/equipe/og/` (usa as fontes de `drafts/ebook-correcao/fontes/`). Depois: link "Ver perfil" (`a.tc-perfil`) no
+  card da pessoa em `index.html` e a URL no `sitemap.xml`. `/equipe` sozinho redireciona para `/#equipe` (`_redirects`).
+  Só fatos verificáveis (formação, registros, áreas); nada de casos, valores, clientes ou superlativos (OAB).
+  - Página: retrato + nome completo, cargo, registro e "Fale com a equipe" no topo; texto (Experiência, No escritório)
+    com a ficha de registros e formação numa placa de bronze ao lado; "Conheça também" com os outros perfis no fim.
+  - A foto do card do carrossel cresce até o retrato do perfil (`transicoes.js`, mesmo nome "capa" dos artigos).
+    O retrato só faz par com o início e com outros perfis; entre dois perfis, só a miniatura de "Conheça também" voa.
+  - No perfil, o botão flutuante do WhatsApp se recolhe enquanto o "Fale com a equipe" do topo está na tela (`pages.js`).
 - **Ocultar alguém temporariamente:** envolva o `<li>` da pessoa em um comentário HTML
   (`<!-- ===== CARD OCULTO: Nome =====` antes e `===== FIM DO CARD OCULTO ===== -->` depois). Não use
   `hidden`: o carrossel continuaria passando pelo card escondido.

@@ -807,6 +807,17 @@ a:focus-visible{outline:2px solid var(--copper-light);outline-offset:3px;border-
   align-self:flex-start;font-size:.78rem;letter-spacing:.05em;color:var(--copper-light);white-space:nowrap;
   border:1px solid var(--glass-border);padding:4px 12px;border-radius:30px;
 }
+/* "Ver perfil": só no card aberto (nos fechados fica invisível e fora do Tab, para um clique na fresta não abrir o perfil) */
+.team-carousel .tc-perfil{
+  align-self:flex-start;display:inline-flex;align-items:center;gap:6px;margin-top:4px;padding:6px 0;
+  font-size:.84rem;letter-spacing:.04em;color:var(--cream);text-decoration:underline;text-underline-offset:4px;
+  text-decoration-color:rgba(220,193,162,.5);
+  visibility:hidden;opacity:0;transition:opacity .4s var(--ease),visibility 0s .4s;
+}
+.team-carousel .tc-perfil svg{width:15px;height:15px;transition:transform .3s var(--ease)}
+.team-carousel .tc-item[data-active] .tc-perfil{visibility:visible;opacity:1;transition:opacity .5s var(--ease) .24s,visibility 0s}
+@media (hover:hover){ .team-carousel .tc-perfil:hover svg{transform:translateX(3px)} }
+.team-carousel .tc-perfil:focus-visible{outline:2px solid var(--copper-light);outline-offset:3px;border-radius:4px}
 .team-carousel .tc-bio{display:none} /* só aparece no card empilhado (mobile) */
 .team-carousel .tc-name,
 .team-carousel .tc-title,
@@ -1329,9 +1340,12 @@ a:focus-visible{outline:2px solid var(--copper-light);outline-offset:3px;border-
   display:grid;place-items:center;
   background:#25D366;color:#fff;
   box-shadow:0 12px 30px -6px rgba(37,211,102,.55), 0 4px 14px rgba(0,0,0,.35);
-  transition:transform .3s var(--ease),box-shadow .3s;
+  transition:transform .3s var(--ease),box-shadow .3s,opacity .25s;
 }
 .whatsapp-float svg{width:32px;height:32px;position:relative;z-index:1}
+/* recolhido enquanto outro botão de WhatsApp está na tela (topo do perfil da equipe; pages.js) */
+.whatsapp-float.is-recolhido{opacity:0;visibility:hidden;transform:scale(.6);
+  transition:opacity .25s,transform .25s var(--ease),visibility 0s .25s}
 .whatsapp-float::before{
   content:'';position:absolute;inset:0;border-radius:50%;background:#25D366;z-index:0;
   /* pulsa 3 vezes depois que o hero assenta, e então fica quieto (não compete com a leitura) */

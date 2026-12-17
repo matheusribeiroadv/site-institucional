@@ -36,18 +36,32 @@
     var v = d.querySelectorAll('[data-vt-capa]');
     for (var i = 0; i < v.length; i++) { v[i].style.viewTransitionName = ''; v[i].removeAttribute('data-vt-capa'); }
   };
-  // marca a imagem que faz par com a OUTRA página da navegação:
-  // num artigo, a capa; numa lista (home, blog), o card que leva a esse artigo.
-  var marcar = function (outra) {
-    limpar();
-    var el = d.querySelector('.article-cover');
-    if (!el) {
-      var alvo = caminho(outra), links = d.querySelectorAll('a[href]');
-      for (var i = 0; i < links.length && !el; i++) {
-        var img = links[i].querySelector('img');
-        if (img && caminho(links[i].href) === alvo && naTela(img)) el = img;
-      }
+  // imagem do link que leva à outra página: a imagem dentro do link (cards do blog, "Conheça também")
+  // ou, no carrossel da equipe, a foto do card que tem o link "Ver perfil"
+  var imagemDoLink = function (outra) {
+    var alvo = caminho(outra), links = d.querySelectorAll('a[href]');
+    for (var i = 0; i < links.length; i++) {
+      if (caminho(links[i].href) !== alvo) continue;
+      var card = links[i].classList.contains('tc-perfil') ? links[i].closest('.tc-item') : null;
+      var img = card ? card.querySelector('.tc-photo img') : links[i].querySelector('img');
+      if (img && naTela(img)) return img;
     }
+    return null;
+  };
+  // marca a imagem que faz par com a OUTRA página da navegação:
+  // - num artigo, a capa; numa lista (home, blog), o card que leva a esse artigo;
+  // - num perfil da equipe, o retrato. Exceção: SAINDO de um perfil para outro perfil, a miniatura
+  //   desse outro em "Conheça também" (a foto que voa é sempre a da pessoa da página de destino).
+  var marcar = function (outra, saindo) {
+    limpar();
+    var el = d.querySelector('.article-cover, .perfil-foto img');
+    // retrato só faz par com o início (carrossel) e com outro perfil; capa de artigo nunca com perfil
+    var outraEhPerfil = caminho(outra).indexOf('/equipe/') === 0;
+    if (el && el.closest('.perfil-foto') && !(outraEhPerfil || caminho(outra) === '/')) return;
+    if (el && !el.closest('.perfil-foto') && outraEhPerfil) return;
+    // de um perfil para outro: só a miniatura do outro voa (o retrato do topo é de outra pessoa)
+    if (el && saindo && el.closest('.perfil-foto') && outraEhPerfil) el = imagemDoLink(outra);
+    if (!el) el = imagemDoLink(outra);
     if (!el || !naTela(el)) return;   // fora da tela: não "voa" de longe, só esmaece com a página
     // card ainda escondido pelo efeito de entrada (.reveal): mostra já, senão a capa chegaria a um card invisível
     var rv = el.closest('.reveal');
@@ -60,7 +74,7 @@
   window.addEventListener('pageswap', function (e) {
     if (!e.viewTransition || !e.activation || !e.activation.entry) return;
     var destino = e.activation.entry.url;
-    marcar(destino);
+    marcar(destino, true);
     try { if (ss) ss.setItem('mra-vt', JSON.stringify({ de: caminho(location.href), para: caminho(destino) })); } catch (x) {}
   });
 

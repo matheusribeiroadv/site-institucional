@@ -220,6 +220,32 @@ body.blog-page{ background:var(--brown-deep); }
 .article-body figure{ margin:1.6em 0; }
 .article-body figure img{ width:100%; border-radius:14px; box-shadow:var(--shadow); }
 .article-body figcaption{ font-size:.82rem; color:var(--muted); text-align:center; margin-top:10px; }
+/* gráfico de barras em HTML/CSS (uma série, todos os valores rotulados, sem eixo) */
+.article-body .grafico{ --rot:7.5em; --gap:12px; --val:4.6em;
+  margin:2em 0; padding:22px 24px 18px; border:1px solid var(--card-border); border-radius:14px; background:var(--card-bg); }
+.grafico .grafico-titulo{ margin:0; font-family:'Cormorant Garamond',serif; font-weight:600; font-size:1.3rem; line-height:1.25; color:var(--cream); }
+.grafico .grafico-sub{ margin:2px 0 18px; font-size:.88rem; color:var(--muted); }
+.article-body .grafico-barras{ position:relative; list-style:none; margin:0; padding:0; display:grid; gap:14px; }
+.article-body .grafico-barras:has(.gb-ref){ padding-bottom:26px; }
+.article-body .grafico-barras li{ display:grid; grid-template-columns:var(--rot) 1fr; gap:var(--gap); align-items:center; margin:0; padding:0; }
+.article-body .grafico-barras li::before,.article-body .grafico-barras li::marker{ content:none; }
+.gb-rot{ font-size:.92rem; line-height:1.2; color:rgba(243,238,230,.86); }
+.gb-rot small{ display:block; font-size:.78rem; color:var(--muted); }
+.gb-trilho{ display:flex; align-items:center; gap:8px; min-width:0; }
+.gb-barra{ flex:none; height:22px; width:calc((100% - var(--val)) * var(--p)); background:var(--copper); border-radius:0 4px 4px 0; }
+.gb-barra.gb-previsao{ background:repeating-linear-gradient(45deg,var(--copper) 0 6px,rgba(185,124,78,.5) 6px 10px); }
+.gb-val{ font-size:.92rem; font-weight:600; color:var(--cream); white-space:nowrap; font-variant-numeric:tabular-nums; }
+/* linha de referência tracejada, com nome e valor embaixo */
+.article-body .grafico-barras .gb-ref{ position:absolute; top:-6px; bottom:0; display:block;
+  left:calc(var(--rot) + var(--gap) + (100% - var(--rot) - var(--gap) - var(--val)) * var(--ref));
+  border-left:1.5px dashed var(--muted); }
+.gb-ref span{ position:absolute; bottom:0; right:6px; font-size:.78rem; line-height:1; color:var(--muted); white-space:nowrap; }
+.article-body .grafico figcaption{ text-align:left; margin-top:12px; }
+@media (max-width:560px){
+  .article-body .grafico{ --rot:5.6em; --gap:10px; --val:4.2em; padding:18px 16px 14px; }
+  .gb-rot,.gb-val{ font-size:.85rem; }
+}
+@media (forced-colors:active){ .gb-barra,.gb-barra.gb-previsao{ forced-color-adjust:none; background:CanvasText; } .gb-barra.gb-previsao{ background:repeating-linear-gradient(45deg,CanvasText 0 6px,Canvas 6px 10px); } }
 /* chamada para o guia em PDF dentro do artigo */
 .article-body .article-guia{ display:grid; grid-template-columns:96px 1fr; gap:22px; align-items:center;
   margin-top:2em; padding:22px; border:1px solid var(--glass-border); border-radius:16px; background:rgba(185,124,78,.07); }
@@ -544,4 +570,112 @@ body.blog-page{ background:var(--brown-deep); }
   }
   .blog-filtro-chips::-webkit-scrollbar{ display:none; }
   .blog-chip{ flex:none; padding:8px 14px; font-size:.88rem; white-space:nowrap; }
+}
+
+/* ===================================================================
+   Perfil da equipe (public/equipe/<nome>.html, gerado por tools/equipe/perfis.py)
+   Topo: retrato + nome completo, cargo, registro e contato. Corpo: texto à esquerda e a
+   ficha (registros e formação) numa placa de bronze à direita, fixa ao rolar. Fim: outros perfis.
+   =================================================================== */
+.perfil-page .blog-main{ padding-bottom:24px; }
+.perfil-wrap{ max-width:1080px; margin:0 auto; padding:0 32px; }
+.perfil-wrap > .breadcrumb{ padding-top:36px; margin-bottom:26px; }
+
+.perfil-head{
+  display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr);
+  gap:clamp(36px,6vw,80px); align-items:end;
+}
+.perfil-foto{
+  aspect-ratio:4/5; border-radius:18px; overflow:hidden;
+  background:var(--brown); box-shadow:var(--shadow);
+}
+.perfil-foto img{ display:block; width:100%; height:100%; object-fit:cover; object-position:center 24%; }
+.perfil-txt{ padding-bottom:6px; }
+.perfil-nome{
+  font-family:'Cormorant Garamond',Georgia,serif; font-weight:600; color:var(--cream);
+  font-size:clamp(2.4rem,4.6vw,3.9rem); line-height:1.02; letter-spacing:-.012em; text-wrap:balance;
+}
+.perfil-cargo{
+  margin-top:14px; font-family:'Cormorant Garamond',Georgia,serif; font-style:italic; font-weight:500;
+  font-size:clamp(1.25rem,1.9vw,1.55rem); line-height:1.3; color:var(--copper-light); text-wrap:balance;
+}
+.perfil-chips{ display:flex; flex-wrap:wrap; gap:8px; margin-top:18px; }
+.perfil-registro{
+  font-size:.82rem; letter-spacing:.04em; color:var(--copper-light); white-space:nowrap;
+  border:1px solid var(--glass-border); padding:6px 14px; border-radius:30px; font-variant-numeric:lining-nums;
+}
+.perfil-resumo{ margin-top:24px; max-width:34em; font-size:1.1rem; line-height:1.7; color:rgba(243,238,230,.86); }
+.perfil-acoes{ display:flex; flex-wrap:wrap; align-items:center; gap:12px 28px; margin-top:30px; }
+.perfil-acoes .btn{ display:inline-flex; align-items:center; justify-content:center; gap:10px; }
+.perfil-acoes .btn svg{ width:18px; height:18px; flex:none; }
+.perfil-link{
+  display:inline-block; padding:12px 0; color:var(--copper-light); font-size:.95rem;
+  text-decoration:underline; text-underline-offset:4px; text-decoration-color:rgba(220,193,162,.4);
+}
+.perfil-link:hover{ text-decoration-color:var(--copper); }
+
+/* corpo: texto + ficha */
+.perfil-corpo{
+  display:grid; grid-template-columns:minmax(0,1fr) minmax(0,340px); gap:clamp(40px,6vw,88px); align-items:start;
+  margin-top:clamp(56px,8vw,96px); padding-top:clamp(36px,5vw,52px); border-top:1px solid var(--card-border);
+}
+.perfil-corpo .article-body{ padding:0; max-width:620px; }
+.perfil-corpo.sem-ficha{ grid-template-columns:1fr; }   /* perfil sem registro nem formação: sem a placa lateral */
+.perfil-corpo .article-body > h2:first-child{ margin-top:0; padding-top:0; }
+/* áreas: lista corrida separada pelo losango de cobre da marca */
+.article-body .perfil-areas{ list-style:none; padding:0; display:flex; flex-wrap:wrap; gap:6px 26px; }
+.article-body .perfil-areas li{ margin:0; display:inline-flex; align-items:baseline; gap:12px; color:var(--cream); font-weight:500; }
+.article-body .perfil-areas li::before{
+  content:''; flex:none; width:5px; height:5px; background:var(--copper); transform:translateY(-.2em) rotate(45deg);
+}
+
+/* ficha: placa de bronze, como a placa de uma porta de escritório */
+.perfil-ficha{
+  position:sticky; top:100px; padding:28px 28px 24px; border-radius:18px;
+  background:var(--plate-grain),var(--plate-patina),var(--plate); box-shadow:var(--plate-shadow),var(--shadow);
+}
+.perfil-ficha dl{ margin:0; }
+.perfil-ficha-grupo + .perfil-ficha-grupo{ margin-top:22px; padding-top:22px; border-top:1px solid rgba(220,193,162,.24); }
+.perfil-ficha dt{ font-size:.88rem; font-weight:500; letter-spacing:.02em; color:var(--copper-light); margin-bottom:10px; }
+.perfil-ficha dd{ margin:0; }
+.perfil-ficha ul{ list-style:none; padding:0; margin:0; display:grid; gap:12px; }
+.perfil-ficha li{ color:var(--cream); font-size:.98rem; line-height:1.45; font-variant-numeric:lining-nums; overflow-wrap:anywhere; }
+.perfil-ficha li small{ display:block; font-size:.8rem; color:var(--muted); margin-bottom:1px; }
+.perfil-ficha li small.abaixo{ margin:2px 0 0; }
+.perfil-ficha a{ color:var(--cream); text-decoration:underline; text-decoration-color:rgba(220,193,162,.45); text-underline-offset:3px; }
+.perfil-ficha a:hover{ color:var(--copper-light); text-decoration-color:currentColor; }
+.perfil-ficha a:focus-visible{ outline:2px solid var(--copper-light); outline-offset:3px; border-radius:2px; }
+
+/* outros perfis */
+.perfil-mais{ margin-top:clamp(64px,8vw,104px); padding-top:36px; border-top:1px solid var(--card-border); }
+.perfil-mais-cab{ display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:4px 16px; margin-bottom:18px; }
+.perfil-mais h2{ font-size:1.7rem; color:var(--cream); }
+.perfil-mais ul{ list-style:none; padding:0; margin:0; display:grid; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); gap:14px; }
+.perfil-mini a{
+  display:grid; grid-template-columns:64px minmax(0,1fr); gap:16px; align-items:center; padding:12px;
+  border-radius:14px; border:1px solid var(--card-border); background:var(--card-bg);
+  transition:border-color .3s var(--ease);
+}
+.perfil-mini img{ width:64px; height:80px; object-fit:cover; object-position:center 24%; border-radius:10px; }
+.perfil-mini strong{ display:block; font-family:'Cormorant Garamond',Georgia,serif; font-weight:600; font-size:1.35rem; line-height:1.1; color:var(--cream); }
+.perfil-mini span{ color:var(--muted); font-size:.9rem; line-height:1.4; }
+@media (hover:hover){ .perfil-mini a:hover{ border-color:var(--copper); } }
+.perfil-mini a:focus-visible{ outline:2px solid var(--copper-light); outline-offset:3px; }
+
+@media (max-width:900px){
+  .perfil-head{ grid-template-columns:minmax(0,4fr) minmax(0,6fr); gap:32px; align-items:center; }
+  .perfil-corpo{ grid-template-columns:1fr; }
+  .perfil-ficha{ position:static; max-width:620px; }
+}
+@media (max-width:640px){
+  .perfil-wrap{ padding:0 20px; }
+  .perfil-wrap > .breadcrumb{ padding-top:14px; margin-bottom:14px; }
+  .perfil-head{ grid-template-columns:1fr; gap:24px; }
+  .perfil-foto{ aspect-ratio:1/1; }
+  .perfil-acoes{ flex-direction:column; align-items:stretch; gap:4px; }
+  .perfil-acoes .btn{ min-height:52px; }
+  .perfil-acoes .perfil-link{ text-align:center; }
+  .perfil-ficha{ padding:24px 22px 20px; }
+  /* espaço para o botão flutuante do WhatsApp não cobrir o último card */
+  .perfil-page .blog-main{ padding-bottom:72px; }
 }

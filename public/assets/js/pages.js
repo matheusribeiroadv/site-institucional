@@ -120,4 +120,14 @@
       reveals.forEach(function (el) { el.style.opacity = '1'; el.style.transform = 'none'; });
     }
   }
+
+  // perfil da equipe: enquanto o botão "Fale com a equipe" do topo está na tela, o botão flutuante do
+  // WhatsApp sai de cena (os dois levam ao mesmo lugar, e no celular o flutuante cobria o do topo)
+  var waTopo = document.querySelector('.perfil-acoes .btn');
+  var waFlut = document.querySelector('.whatsapp-float');
+  if (waTopo && waFlut && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      waFlut.classList.toggle('is-recolhido', entries[0].isIntersecting);
+    }).observe(waTopo);
+  }
 })();

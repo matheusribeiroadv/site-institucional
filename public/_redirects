@@ -14,3 +14,7 @@ https://www.matheusribeiroadv.com.br/*  https://matheusribeiroadv.com.br/:splat 
 /assets/og-image.jpg  /assets/img/marca/og-image.jpg  301
 /assets/shield.png    /assets/img/marca/shield.png    301
 /assets/favicon.png   /assets/img/marca/favicon.png   301
+
+# Perfis da equipe ficam em /equipe/<nome>; o endereço /equipe sozinho leva à seção "Quem somos".
+/equipe   /#equipe  301
+/equipe/  /#equipe  301
