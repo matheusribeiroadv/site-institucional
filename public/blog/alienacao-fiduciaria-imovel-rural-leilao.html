@@ -65,6 +65,8 @@
 
   <!-- Analytics (Umami — sem cookies, sem dados pessoais) -->
   <script defer src="https://cloud.umami.is/script.js" data-website-id="15bda1c5-726a-4f71-923d-2145b2f368bb"></script>
+  <!-- Google Analytics, só depois do "Aceitar" no aviso de cookies (analytics.js) -->
+  <script defer src="/assets/js/analytics.js"></script>
 </head>
 <body class="blog-page">
   <!-- atalho de teclado/leitor de tela: aparece só ao receber foco -->
@@ -269,7 +271,7 @@
           <p>A alienação fiduciária deixou a cobrança mais rápida para o credor. Para o produtor, isso significa menos tempo para reagir. Conhecer os prazos e os direitos antes do atraso, e não depois do leilão marcado, ajuda a tomar decisões com calma. Para quem tem pequena propriedade, vale acompanhar o julgamento da 2ª Seção do STJ, que pode confirmar ou mudar o entendimento atual.</p>
 
           <aside class="article-guia">
-            <img src="/assets/img/blog/guia-renegociacao-capa.webp" width="400" height="566" loading="lazy" alt="Capa do guia Renegociação de Dívidas Rurais" />
+            <img src="/assets/img/blog/guia-renegociacao-capa-2.webp" width="400" height="566" loading="lazy" alt="Capa do guia Renegociação de Dívidas Rurais" />
             <div>
               <span class="post-tag">Guia em PDF</span>
               <p><strong>Renegociação de dívidas rurais, passo a passo.</strong> Quem pode pedir, documentos, laudo técnico, modelo de requerimento ao banco e o que fazer se o pedido for negado.</p>
@@ -406,7 +408,7 @@
     <div class="footer-base">
       <div class="container">
         <p class="footer-copy">© <span id="year"></span> MRA Advogados &amp; Associados. Todos os direitos reservados.</p>
-        <a href="/privacidade">Política de Privacidade</a>
+        <span class="footer-legal"><a href="/privacidade">Política de Privacidade</a><button type="button" class="footer-cookies" data-cookies>Cookies</button></span>
       </div>
     </div>
   </footer>

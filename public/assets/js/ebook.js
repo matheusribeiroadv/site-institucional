@@ -241,6 +241,7 @@
         if (window.umami && window.umami.track) {
           window.umami.track('ebook-cadastro', { newsletter: dados.newsletter ? 'sim' : 'nao', contato: dados.contato ? 'sim' : 'nao' });
         }
+        if (window.mraEvento) window.mraEvento('ebook_cadastro', { newsletter: dados.newsletter ? 'sim' : 'nao', contato: dados.contato ? 'sim' : 'nao' });
       })
       .catch(function (e) {
         aviso(MSG[e && e.message] || ERRO, 'error');

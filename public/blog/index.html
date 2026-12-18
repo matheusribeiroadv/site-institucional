@@ -56,6 +56,8 @@
 
   <!-- Analytics (Umami — sem cookies, sem dados pessoais) -->
   <script defer src="https://cloud.umami.is/script.js" data-website-id="15bda1c5-726a-4f71-923d-2145b2f368bb"></script>
+  <!-- Google Analytics, só depois do "Aceitar" no aviso de cookies (analytics.js) -->
+  <script defer src="/assets/js/analytics.js"></script>
 </head>
 <body class="blog-page">
   <!-- atalho de teclado/leitor de tela: aparece só ao receber foco -->
@@ -178,7 +180,7 @@
             <div class="post-linha-txt">
               <span class="post-tag">Renegociação de dívidas</span>
               <h2 class="post-titulo">Renegociação das dívidas rurais é sancionada com vetos: o que muda para o produtor</h2>
-              <p class="post-excerpt">O que a lei que converteu a MP 1.376 prevê, quem pode pedir, juros e limites, os três vetos e por que o prazo de 120 dias só começa com a regulamentação do CMN.</p>
+              <p class="post-excerpt">O que a lei que converteu a MP 1.376 prevê, quem pode pedir, juros e limites, os três vetos e o prazo para contratar: 16 de abril de 2027.</p>
             </div>
             <div class="post-linha-lado">
               <div class="post-meta"><time datetime="2026-12-08">8 dez 2026</time><span>8 min de leitura</span></div>
@@ -283,7 +285,7 @@
     <section class="container blog-extras" aria-label="Guia e newsletter">
       <!-- Card do guia em PDF (estilos .guia-card no article.css) -->
       <a class="guia-card guia-card--grande" href="/guia-renegociacao-dividas-rurais" data-umami-event="blog-guia">
-        <img src="/assets/img/blog/guia-renegociacao-capa.webp" width="400" height="566" alt="" />
+        <img src="/assets/img/blog/guia-renegociacao-capa-2.webp" width="400" height="566" alt="" />
         <span class="guia-card-txt">
           <span class="guia-card-rot">Guia em PDF</span>
           <strong>Renegociação de dívidas rurais: como pedir direto ao seu banco</strong>
@@ -376,7 +378,7 @@
     <div class="footer-base">
       <div class="container">
         <p class="footer-copy">© <span id="year"></span> MRA Advogados &amp; Associados. Todos os direitos reservados.</p>
-        <a href="/privacidade">Política de Privacidade</a>
+        <span class="footer-legal"><a href="/privacidade">Política de Privacidade</a><button type="button" class="footer-cookies" data-cookies>Cookies</button></span>
       </div>
     </div>
   </footer>

@@ -365,6 +365,7 @@ window.matchMedia('(max-width: 1100px)').addEventListener('change', e => { if (!
       status.textContent = '✓ Recebemos seus dados. Retornaremos pelo WhatsApp informado, de segunda a sexta, das 08:00 às 18:00.';
       status.className = 'lead-status ok';
       if (window.umami) umami.track('lead-formulario'); // conversão: formulário enviado
+      if (window.mraEvento) mraEvento('lead_formulario');   // e no Google Analytics, se o visitante aceitou
       form.reset();
       syncAgro();   // o tipo de caso volta ao "Selecione..." e os campos de dívida se escondem de novo
       // limpa marcações de validação após enviar

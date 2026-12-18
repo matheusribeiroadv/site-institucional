@@ -146,6 +146,7 @@
           if (window.umami && window.umami.track) {
             window.umami.track('newsletter-cadastro', { origem: caixa.getAttribute('data-origem') || 'site' });
           }
+          if (window.mraEvento) window.mraEvento('newsletter_cadastro', { origem: caixa.getAttribute('data-origem') || 'site' });
         })
         .catch(function (e) {
           aviso(MSG[e && e.message] || ERRO, 'error');

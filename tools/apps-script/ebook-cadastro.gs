@@ -43,7 +43,7 @@ const CONFIG = {
   TAGS_CONTATO: 'ebook, site',
   TIPO_PESSOA: 'PF',
   // versão da Política de Privacidade em vigor (atualize quando a política mudar)
-  POLITICA: 'Política de Privacidade de 15/12/2026',
+  POLITICA: 'Política de Privacidade de 18/12/2026',
   MESES_GUARDA: 12,
   // e-mails de boas-vindas por dia (protege a cota de 300/dia da Brevo, que também envia o guia)
   BOAS_VINDAS_POR_DIA: 60,                     // quem só baixou é apagado depois disso (quem assinou a newsletter fica)

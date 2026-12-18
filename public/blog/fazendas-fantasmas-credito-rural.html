@@ -65,6 +65,8 @@
 
   <!-- Analytics (Umami — sem cookies, sem dados pessoais) -->
   <script defer src="https://cloud.umami.is/script.js" data-website-id="15bda1c5-726a-4f71-923d-2145b2f368bb"></script>
+  <!-- Google Analytics, só depois do "Aceitar" no aviso de cookies (analytics.js) -->
+  <script defer src="/assets/js/analytics.js"></script>
 </head>
 <body class="blog-page">
   <!-- atalho de teclado/leitor de tela: aparece só ao receber foco -->
@@ -169,7 +171,7 @@
           <p>Se o problema é o oposto, ou seja, crédito negado ou dificuldade para renegociar um contrato legítimo, existem caminhos previstos em lei e nas normas do crédito rural, como a prorrogação da dívida e a revisão de cobranças indevidas. Tratamos desses temas nos artigos sobre <a href="/blog/mp-1376-renegociacao-dividas-rurais">a renegociação de dívidas rurais pela MP 1.376</a> e sobre <a href="/blog/revisao-contrato-bancario-rural">quando vale a pena revisar um contrato de crédito rural</a>. Cada caso depende da análise dos contratos e da situação do produtor.</p>
 
           <aside class="article-guia">
-            <img src="/assets/img/blog/guia-renegociacao-capa.webp" width="400" height="566" loading="lazy" alt="Capa do guia Renegociação de Dívidas Rurais" />
+            <img src="/assets/img/blog/guia-renegociacao-capa-2.webp" width="400" height="566" loading="lazy" alt="Capa do guia Renegociação de Dívidas Rurais" />
             <div>
               <span class="post-tag">Guia em PDF</span>
               <p><strong>Renegociação de dívidas rurais, passo a passo.</strong> Quem pode pedir, documentos, laudo técnico, modelo de requerimento ao banco e o que fazer se o pedido for negado.</p>
@@ -302,7 +304,7 @@
     <div class="footer-base">
       <div class="container">
         <p class="footer-copy">© <span id="year"></span> MRA Advogados &amp; Associados. Todos os direitos reservados.</p>
-        <a href="/privacidade">Política de Privacidade</a>
+        <span class="footer-legal"><a href="/privacidade">Política de Privacidade</a><button type="button" class="footer-cookies" data-cookies>Cookies</button></span>
       </div>
     </div>
   </footer>

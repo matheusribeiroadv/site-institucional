@@ -338,6 +338,20 @@ Quando a Política de Privacidade mudar, atualize também `POLITICA` no script.
    a versão nova logo.
 2. Atualize a data na página do guia ("Atualizado em…") e no aviso final.
 
+### Google Analytics e Google Ads
+- `assets/js/analytics.js` (incluído em todas as páginas, logo depois do Umami) mostra o aviso de cookies e só
+  carrega o Google Analytics (`G-XV96JYXR63`) depois do "Aceitar". A escolha fica no navegador; o botão "Cookies"
+  do rodapé (`data-cookies`) reabre o aviso. Recusar depois de aceitar apaga os cookies do Google.
+- Sem remarketing nem anúncios personalizados (OAB: o Google Ads do escritório é só na Rede de Pesquisa).
+- Na prévia local o Google não carrega: os eventos aparecem no console do navegador como `[analytics] evento …`.
+- Conversões enviadas ao GA4: `contato_whatsapp` (qualquer link wa.me), `contato_telefone`, `lead_formulario`,
+  `ebook_cadastro`, `newsletter_cadastro` e `como_chegar`. No GA4, marque as quatro primeiras como **eventos
+  principais** (Administrador › Eventos) e importe-as no Google Ads (Metas › Conversões › Importar › Google Analytics 4).
+  Para um evento novo em JavaScript: `if (window.mraEvento) mraEvento('nome_do_evento', { … })`.
+- Página nova: copie as duas linhas do Analytics do `<head>` e o botão "Cookies" do rodapé de uma página existente
+  (os perfis da equipe já copiam do `index.html`).
+- Mudou o que é coletado? Atualize os itens 2, 3, 5, 6 e 7 da política de privacidade.
+
 ### Onde ficam os dados que mudam
 | O quê | Onde |
 |---|---|

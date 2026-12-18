@@ -98,6 +98,8 @@
 
   <!-- Analytics (Umami — sem cookies, sem dados pessoais) -->
   <script defer src="https://cloud.umami.is/script.js" data-website-id="15bda1c5-726a-4f71-923d-2145b2f368bb"></script>
+  <!-- Google Analytics, só depois do "Aceitar" no aviso de cookies (analytics.js) -->
+  <script defer src="/assets/js/analytics.js"></script>
 </head>
 <body class="blog-page perfil-page">
   <!-- atalho de teclado/leitor de tela: aparece só ao receber foco -->
@@ -273,7 +275,7 @@
     <div class="footer-base">
       <div class="container">
         <p class="footer-copy">© <span id="year"></span> MRA Advogados &amp; Associados. Todos os direitos reservados.</p>
-        <a href="/privacidade">Política de Privacidade</a>
+        <span class="footer-legal"><a href="/privacidade">Política de Privacidade</a><button type="button" class="footer-cookies" data-cookies>Cookies</button></span>
       </div>
     </div>
   </footer>

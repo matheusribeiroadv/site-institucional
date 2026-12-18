@@ -65,6 +65,8 @@
 
   <!-- Analytics (Umami — sem cookies, sem dados pessoais) -->
   <script defer src="https://cloud.umami.is/script.js" data-website-id="15bda1c5-726a-4f71-923d-2145b2f368bb"></script>
+  <!-- Google Analytics, só depois do "Aceitar" no aviso de cookies (analytics.js) -->
+  <script defer src="/assets/js/analytics.js"></script>
 </head>
 <body class="blog-page">
   <!-- atalho de teclado/leitor de tela: aparece só ao receber foco -->
@@ -127,7 +129,7 @@
         <div class="article-body">
           <div class="area-callout">
             <span class="area-label">Atualização</span>
-            <p>Em 7 de dezembro de 2026, a MP foi convertida na Lei 15.577/2026, com três vetos e um novo prazo de 120 dias, contado da regulamentação pelo CMN. Veja <a href="/blog/renegociacao-dividas-rurais-lei-15577">o que muda para o produtor</a>. O texto abaixo reflete o cenário de 6 de novembro de 2026.</p>
+            <p>Em 7 de dezembro de 2026, a MP foi convertida na Lei 15.577/2026, com três vetos. O novo prazo para contratar vai até 16 de abril de 2027. Veja <a href="/blog/renegociacao-dividas-rurais-lei-15577">o que muda para o produtor</a>. O texto abaixo reflete o cenário de 6 de novembro de 2026.</p>
           </div>
 
           <p>No papel, a MP 1.376/2026 é um socorro bilionário para o produtor rural endividado: o governo estimou que ela poderia alcançar cerca de R$ 100 bilhões em dívidas. Na prática, a menos de uma semana do fim do prazo, muitos produtores ainda não conseguiram renegociar. Até 30 de outubro, o Banco do Brasil informou ter contratado cerca de R$ 17,5 bilhões pela medida.</p>
@@ -228,7 +230,7 @@
           <p>O prazo da MP está acabando, mas os direitos do produtor continuam. Diante da burocracia, da demora ou da negativa do banco, conhecer seus direitos e as alternativas legais faz a diferença.</p>
 
           <aside class="article-guia">
-            <img src="/assets/img/blog/guia-renegociacao-capa.webp" width="400" height="566" loading="lazy" alt="Capa do guia Renegociação de Dívidas Rurais" />
+            <img src="/assets/img/blog/guia-renegociacao-capa-2.webp" width="400" height="566" loading="lazy" alt="Capa do guia Renegociação de Dívidas Rurais" />
             <div>
               <span class="post-tag">Guia em PDF</span>
               <p><strong>Renegociação de dívidas rurais, passo a passo.</strong> Quem pode pedir, documentos, laudo técnico, modelo de requerimento ao banco e o que fazer se o pedido for negado.</p>
@@ -362,7 +364,7 @@
     <div class="footer-base">
       <div class="container">
         <p class="footer-copy">© <span id="year"></span> MRA Advogados &amp; Associados. Todos os direitos reservados.</p>
-        <a href="/privacidade">Política de Privacidade</a>
+        <span class="footer-legal"><a href="/privacidade">Política de Privacidade</a><button type="button" class="footer-cookies" data-cookies>Cookies</button></span>
       </div>
     </div>
   </footer>

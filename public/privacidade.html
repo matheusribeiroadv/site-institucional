@@ -20,6 +20,8 @@
 
   <!-- Analytics (Umami — sem cookies, sem dados pessoais) -->
   <script defer src="https://cloud.umami.is/script.js" data-website-id="15bda1c5-726a-4f71-923d-2145b2f368bb"></script>
+  <!-- Google Analytics, só depois do "Aceitar" no aviso de cookies (analytics.js) -->
+  <script defer src="/assets/js/analytics.js"></script>
 </head>
 <body class="blog-page">
   <!-- atalho de teclado/leitor de tela: aparece só ao receber foco -->
@@ -70,7 +72,7 @@
           </nav>
           <h1 class="article-title">Política de Privacidade</h1>
           <div class="article-meta">
-            <time datetime="2026-12-15">Última atualização: 15 de dezembro de 2026</time>
+            <time datetime="2026-12-18">Última atualização: 18 de dezembro de 2026</time>
           </div>
         </header>
       </div>
@@ -96,6 +98,7 @@
             <li><strong>Dados fornecidos para assinar a newsletter do blog:</strong> nome e e-mail, com a data, a hora e o texto da autorização que você marcar.</li>
             <li><strong>Dados de comunicação:</strong> informações que você nos envia voluntariamente ao entrar em contato por WhatsApp ou e-mail.</li>
             <li><strong>Dados técnicos de navegação:</strong> de forma limitada, nosso provedor de hospedagem pode registrar dados como endereço IP e tipo de dispositivo, para segurança e funcionamento do site.</li>
+            <li><strong>Dados de navegação, apenas se você aceitar os cookies:</strong> páginas visitadas, tempo de visita, tipo de aparelho e navegador, cidade aproximada, de onde você chegou (por exemplo, de um anúncio no Google) e os cliques nos botões de contato, como o do WhatsApp. Esses dados são coletados pelo Google Analytics com um identificador do navegador, sem o seu nome, e-mail ou telefone.</li>
           </ul>
           <p>Não coletamos dados sensíveis por meio do site e pedimos que você não inclua informações sigilosas ou sensíveis no campo de descrição do formulário.</p>
 
@@ -106,13 +109,14 @@
             <li>Liberar o material informativo que você solicitou e enviar o link dele para o seu e-mail;</li>
             <li>Enviar novos artigos do blog por e-mail, apenas se você autorizar, e uma mensagem confirmando a sua inscrição;</li>
             <li>Retornar o seu contato pelo WhatsApp, apenas se você pedir ao baixar um material;</li>
+            <li>Medir as visitas ao site e saber quais anúncios do escritório no Google trazem contatos, apenas se você aceitar os cookies;</li>
             <li>Cumprir obrigações legais e regulatórias aplicáveis à advocacia.</li>
           </ul>
           <p>Seus dados <strong>não são vendidos</strong> nem utilizados para finalidades diversas das aqui informadas. Quem apenas baixa um material <strong>não recebe oferta de serviços</strong> nem contatos comerciais do escritório.</p>
 
           <h2>4. Bases legais</h2>
           <p>O tratamento dos seus dados se fundamenta nas hipóteses do art. 7º da LGPD, em especial: os <strong>procedimentos preliminares relacionados a um contrato</strong> de prestação de serviços advocatícios, a seu pedido (inciso V); o <strong>cumprimento de obrigações legais e regulatórias</strong> (inciso II); o <strong>legítimo interesse</strong> em responder e atender o interessado (inciso IX); e, quando aplicável, o seu <strong>consentimento</strong> (inciso I).</p>
-          <p>O cadastro para receber materiais informativos, a assinatura da newsletter, o envio de artigos por e-mail e o pedido de contato feito nesses cadastros se baseiam no seu <strong>consentimento</strong> (inciso I), que você pode revogar a qualquer momento. A verificação contra robôs nesses cadastros se baseia no <strong>legítimo interesse</strong> do escritório em proteger o site contra envios automáticos (inciso IX).</p>
+          <p>O cadastro para receber materiais informativos, a assinatura da newsletter, o envio de artigos por e-mail e o pedido de contato feito nesses cadastros se baseiam no seu <strong>consentimento</strong> (inciso I), que você pode revogar a qualquer momento. A verificação contra robôs nesses cadastros se baseia no <strong>legítimo interesse</strong> do escritório em proteger o site contra envios automáticos (inciso IX). Os cookies do Google Analytics dependem do seu <strong>consentimento</strong> (inciso I), dado no aviso de cookies e revogável a qualquer momento.</p>
 
           <h2>5. Compartilhamento com terceiros</h2>
           <p>Para que o site funcione, utilizamos prestadores de serviço que podem processar dados em nosso nome, sempre limitados à finalidade contratada:</p>
@@ -122,6 +126,7 @@
             <li><strong>Proteção contra robôs — Cloudflare Turnstile</strong> (verifica, nos cadastros para baixar materiais e para assinar a newsletter, se o envio é feito por uma pessoa; para isso, recebe dados técnicos do navegador, como o endereço IP);</li>
             <li><strong>Envio de e-mails — Brevo</strong> (envia o link do material que você pediu e, a quem autorizou, a confirmação da inscrição e os artigos do blog; recebe o nome e o e-mail e registra a entrega, a abertura, os cliques e os pedidos de cancelamento de cada envio);</li>
             <li><strong>Gestão do atendimento — LuviAdv</strong> (sistema de gestão do escritório; recebe apenas os dados de quem pediu o contato da equipe);</li>
+            <li><strong>Medição de visitas e de anúncios — Google (Google Analytics e Google Ads)</strong> (apenas se você aceitar os cookies: registra a navegação descrita no item 2 e informa ao Google Ads quais cliques em anúncios resultaram em contato; não usamos esses dados para anúncios personalizados nem para remarketing);</li>
             <li><strong>Hospedagem do site — Netlify</strong> (mantém o site no ar e pode registrar dados técnicos de acesso);</li>
             <li><strong>Fontes tipográficas — Google Fonts</strong> (entrega as fontes das páginas; para isso, recebe dados técnicos como o endereço IP do seu navegador).</li>
           </ul>
@@ -129,12 +134,15 @@
           <p><strong>Transferência internacional:</strong> alguns desses prestadores armazenam ou processam dados em servidores fora do Brasil (por exemplo, nos Estados Unidos e na União Europeia). Essa transferência ocorre nas hipóteses permitidas pelo art. 33 da LGPD e se limita ao necessário para atender à sua solicitação.</p>
           <p>Também poderemos compartilhar dados quando exigido por lei, ordem judicial ou autoridade competente.</p>
 
-          <h2>6. Cookies e tecnologias</h2>
-          <p>Este site tem caráter informativo e <strong>não utiliza cookies de rastreamento publicitário</strong>. Utilizamos uma ferramenta de análise de audiência que respeita a privacidade (Umami), que mede estatísticas de acesso de forma <strong>agregada e anônima, sem cookies</strong> e sem coletar dados pessoais que identifiquem o visitante. Podem ainda ser utilizados recursos técnicos essenciais ao funcionamento das páginas.</p>
+          <h2 id="cookies">6. Cookies e tecnologias</h2>
+          <p>Utilizamos uma ferramenta de análise de audiência que respeita a privacidade (Umami), que mede estatísticas de acesso de forma <strong>agregada e anônima, sem cookies</strong> e sem coletar dados pessoais que identifiquem o visitante.</p>
+          <p>O escritório também anuncia na pesquisa do Google. Para saber quantas pessoas visitam o site e quais anúncios trazem contatos, usamos o <strong>Google Analytics</strong>, que grava cookies no seu navegador. Esses cookies <strong>só são ativados se você clicar em “Aceitar”</strong> no aviso de cookies; se você recusar ou não responder, nada do Google Analytics é carregado. Os cookies do Google Analytics duram até 13 meses, e <strong>não os usamos para anúncios personalizados nem para remarketing</strong>.</p>
+          <p>Você pode mudar a sua escolha a qualquer momento: <button type="button" class="footer-cookies" data-cookies>rever a minha escolha de cookies</button>. Se recusar depois de ter aceitado, os cookies do Google Analytics são apagados deste site. O seu navegador também permite apagar ou bloquear cookies.</p>
+          <p>Podem ainda ser utilizados recursos técnicos essenciais ao funcionamento das páginas, como o registro da sua escolha sobre os cookies.</p>
 
           <h2>7. Por quanto tempo guardamos</h2>
           <p>Mantemos os dados apenas pelo tempo necessário às finalidades acima ou para o cumprimento de obrigações legais. Após esse período, os dados são eliminados ou anonimizados, salvo quando sua guarda for exigida por lei.</p>
-          <p>Cadastros feitos para baixar materiais informativos são guardados por até <strong>12 meses</strong>. Se você autorizou o envio de artigos por e-mail, seus dados ficam até você cancelar. Pedidos de contato seguem o tempo necessário ao atendimento.</p>
+          <p>Cadastros feitos para baixar materiais informativos são guardados por até <strong>12 meses</strong>. Se você autorizou o envio de artigos por e-mail, seus dados ficam até você cancelar. Pedidos de contato seguem o tempo necessário ao atendimento. Os dados de navegação do Google Analytics são guardados por até <strong>14 meses</strong>.</p>
 
           <h2>8. Os seus direitos e como exercê-los</h2>
           <p>Nos termos do artigo 18 da LGPD, você pode, a qualquer momento, solicitar:</p>
@@ -212,7 +220,7 @@
     <div class="footer-base">
       <div class="container">
         <p class="footer-copy">© <span id="year"></span> MRA Advogados &amp; Associados. Todos os direitos reservados.</p>
-        <a href="/privacidade">Política de Privacidade</a>
+        <span class="footer-legal"><a href="/privacidade">Política de Privacidade</a><button type="button" class="footer-cookies" data-cookies>Cookies</button></span>
       </div>
     </div>
   </footer>
