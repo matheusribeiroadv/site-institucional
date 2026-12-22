@@ -253,6 +253,34 @@ PESSOAS = [
         "knowsAbout": ["Atendimento ao cliente", "Gestão de equipes", "Processos de atendimento", "Negociação"],
         "credenciais": [],
     },
+    {
+        "slug": "fabio-domingos",
+        "nome": "Fábio Domingos",
+        "nome_completo": "Fábio Domingos Brito de Oliveira",
+        "foto": "fabio",
+        "cargo": "Marketing Digital · Social Media · Filmmaker",
+        "cargo_frase": "Marketing Digital, Social Media e Filmmaker",
+        "cargo_curto": "Marketing Digital",
+        "registros": [],
+        "resumo": "Experiência em produção audiovisual e marketing digital, com foco em levar informação jurídica clara "
+                  "ao produtor rural.",
+        "descricao": "Fábio Domingos Brito de Oliveira, Marketing Digital, Social Media e Filmmaker do MRA Advogados & "
+                     "Associados, responsável pela produção de conteúdo do escritório.",
+        "areas": ["Marketing Digital", "Gestão de Redes Sociais", "Captação de Vídeo", "Edição de Vídeo",
+                  "Criação de Conteúdo", "Design para Redes Sociais"],
+        "experiencia": "<p>Desde 2023, atua como filmmaker e na edição de vídeos, da captação das imagens à finalização "
+                       "do material para as redes sociais.</p>\n"
+                       "            <p>Reúne audiovisual, design e redes sociais no mesmo trabalho, o que mantém a "
+                       "identidade visual e a linguagem alinhadas em cada publicação.</p>",
+        "escritorio": "<p>É responsável pela produção de conteúdo do MRA Advogados &amp; Associados, incluindo vídeos, "
+                      "carrosséis, campanhas e comunicados aos clientes.</p>\n"
+                      "            <p>Ao lado da equipe jurídica, transforma temas como crédito rural, prorrogação e "
+                      "reestruturação de dívidas em conteúdo acessível para quem vive do agronegócio.</p>",
+        "ficha": [],
+        "knowsAbout": ["Marketing digital", "Redes sociais", "Produção audiovisual", "Edição de vídeo",
+                       "Criação de conteúdo", "Design para redes sociais"],
+        "credenciais": [],
+    },
 ]
 
 ICONE_WA = ('<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.05 4.91A9.82 9.82 0 0 0 12.04 2'
